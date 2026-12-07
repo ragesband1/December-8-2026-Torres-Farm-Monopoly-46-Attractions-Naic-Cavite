@@ -1,0 +1,1959 @@
+<!DOCTYPE html>
+<html lang="fil">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>🌾 Torres Farm Monopoly — 46 Attractions • Naic, Cavite</title>
+<!-- Tailwind CSS + Bootstrap (CDN). Kapag walang internet, may sariling custom CSS pa rin ang buong laro. -->
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green:#2e7d32; --green-d:#1b5e20; --green-l:#e8f5e9;
+  --sun:#f9a825; --sun-d:#f57f17; --cream:#fffdf2; --soil:#5d4037;
+  --ink:#263238; --ink-soft:#546e7a; --line:rgba(0,0,0,.14);
+  --g-brown:#8d6e63; --g-lblue:#4fc3f7; --g-pink:#f48fb1; --g-orange:#ffb74d;
+  --g-red:#ef5350; --g-yellow:#ffee58; --g-green:#66bb6a; --g-navy:#5c6bc0;
+  --board:#f6efdc; --tile:#fffef7;
+  --shadow:0 10px 30px rgba(46,125,50,.18);
+  --radius:18px;
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{
+  margin:0; font-family:'Poppins',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  background:var(--cream); color:var(--ink); overflow-x:hidden;
+}
+h1,h2,h3,.baloo{font-family:'Baloo 2','Poppins',sans-serif}
+button{font-family:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 16px}
+
+/* ============ NAVBAR ============ */
+.tnav{
+  position:sticky;top:0;z-index:900;
+  background:linear-gradient(90deg,var(--green-d),var(--green) 60%,#43a047);
+  color:#fff; box-shadow:0 4px 18px rgba(0,0,0,.25);
+}
+.tnav .inner{max-width:1200px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff}
+.brand .logo{
+  width:42px;height:42px;border-radius:12px;background:var(--sun);display:grid;place-items:center;
+  font-size:22px;box-shadow:inset 0 -4px 0 rgba(0,0,0,.12); animation:spinIn 1.2s ease;
+}
+.brand b{font-family:'Baloo 2';font-size:1.15rem;line-height:1.05;display:block}
+.brand small{font-size:.66rem;opacity:.85;letter-spacing:.06em}
+.navlinks{display:flex;align-items:center;gap:4px;margin-left:auto}
+.navlinks a{
+  color:#fff;text-decoration:none;font-weight:600;font-size:.86rem;
+  padding:8px 12px;border-radius:10px;transition:.2s;
+}
+.navlinks a:hover{background:rgba(255,255,255,.16)}
+.clock{
+  background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.25);
+  padding:6px 12px;border-radius:999px;font-size:.74rem;font-weight:600;white-space:nowrap;
+}
+.clock .d{opacity:.85}
+.iconbtn{
+  background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.25);color:#fff;
+  width:36px;height:36px;border-radius:10px;font-size:16px;cursor:pointer;transition:.2s;
+}
+.iconbtn:hover{background:rgba(0,0,0,.4)}
+.iconbtn.off{opacity:.45}
+.burger{display:none;margin-left:auto}
+@media(max-width:900px){
+  .burger{display:block}
+  .navlinks{
+    display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;
+    background:var(--green-d);padding:10px 14px 16px;gap:6px;box-shadow:0 18px 30px rgba(0,0,0,.3);
+  }
+  .navlinks.open{display:flex}
+  .clock{margin-left:auto}
+  .sndgrp{display:flex}
+}
+
+/* ============ HERO ============ */
+.hero{
+  position:relative;overflow:hidden;color:#fff;
+  background:linear-gradient(160deg,#1b5e20 0%,#2e7d32 45%,#43a047 75%,#8bc34a 100%);
+  padding:clamp(34px,6vw,72px) 0 clamp(50px,8vw,90px);
+}
+.hero:after{
+  content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(circle at 12% 20%, rgba(255,255,255,.16) 0 60px, transparent 61px),
+    radial-gradient(circle at 85% 30%, rgba(255,193,7,.25) 0 80px, transparent 81px),
+    radial-gradient(circle at 70% 85%, rgba(255,255,255,.12) 0 55px, transparent 56px);
+  pointer-events:none;
+}
+.hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(18px,4vw,48px);align-items:center}
+.kicker{
+  display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.16);
+  border:1px solid rgba(255,255,255,.3);padding:6px 14px;border-radius:999px;
+  font-size:.8rem;font-weight:600;letter-spacing:.04em;
+}
+.hero h1{
+  font-size:clamp(2rem,5.6vw,3.6rem);margin:14px 0 6px;line-height:1.04;font-weight:800;
+  text-shadow:0 4px 0 rgba(0,0,0,.18);
+}
+.hero h1 span{color:#ffe082}
+.hero p.lead{font-size:clamp(.92rem,1.6vw,1.08rem);opacity:.94;margin:10px 0 20px;max-width:560px}
+.hero .stats{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0 24px}
+.hero .stat{
+  background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.22);border-radius:14px;
+  padding:10px 16px;min-width:96px;
+}
+.hero .stat b{font-size:1.3rem;font-family:'Baloo 2';display:block;color:#ffe082}
+.hero .stat small{font-size:.7rem;opacity:.85}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  border:none;border-radius:14px;padding:13px 22px;font-weight:700;font-size:.95rem;
+  cursor:pointer;text-decoration:none;transition:transform .15s, box-shadow .15s, filter .15s;
+}
+.btn:active{transform:scale(.96)}
+.btn.sun{background:linear-gradient(180deg,#ffca28,var(--sun-d));color:#3e2723;box-shadow:0 6px 0 #bf360c, var(--shadow)}
+.btn.sun:hover{filter:brightness(1.06)}
+.btn.green{background:linear-gradient(180deg,#43a047,var(--green-d));color:#fff;box-shadow:0 6px 0 #143d15}
+.btn.ghost{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.4)}
+.btn.ghostd{background:#fff;color:var(--green-d);border:1px solid var(--line)}
+.btn.small{padding:8px 14px;font-size:.8rem;border-radius:10px}
+.btn:disabled{opacity:.45;cursor:not-allowed;filter:grayscale(.4)}
+.btnrow{display:flex;gap:12px;flex-wrap:wrap}
+
+/* Carousel */
+.carousel{
+  position:relative;border-radius:24px;overflow:hidden;height:clamp(230px,34vw,340px);
+  box-shadow:0 24px 50px rgba(0,0,0,.35);border:3px solid rgba(255,255,255,.5);
+}
+.cslide{
+  position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;
+  padding:22px 24px;color:#fff;opacity:0;transition:opacity .6s ease;transform:scale(1.04);
+}
+.cslide.on{opacity:1;transform:scale(1)}
+.cslide .big{font-size:clamp(44px,7vw,72px);filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}
+.cslide h3{margin:6px 0 4px;font-size:clamp(1.1rem,2.4vw,1.6rem);text-shadow:0 3px 8px rgba(0,0,0,.4)}
+.cslide p{margin:0;font-size:.85rem;opacity:.95;text-shadow:0 2px 6px rgba(0,0,0,.4);max-width:420px}
+.cslide{
+  background:linear-gradient(135deg,#8d6e63,#5d4037);
+}
+.cslide.s1{background:linear-gradient(135deg,#43a047,#1b5e20)}
+.cslide.s2{background:linear-gradient(135deg,#ef5350,#b71c1c)}
+.cslide.s3{background:linear-gradient(135deg,#5c6bc0,#283593)}
+.cslide.s4{background:linear-gradient(135deg,#f9a825,#e65100)}
+.cslide.s5{background:linear-gradient(135deg,#26c6da,#00695c)}
+.car-dots{position:absolute;bottom:12px;right:16px;display:flex;gap:7px;z-index:5}
+.cdot{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.4);border:none;cursor:pointer;transition:.2s}
+.cdot.on{background:#ffe082;transform:scale(1.25)}
+.car-arw{
+  position:absolute;top:50%;transform:translateY(-50%);z-index:5;
+  width:38px;height:38px;border-radius:50%;border:none;cursor:pointer;
+  background:rgba(0,0,0,.35);color:#fff;font-size:18px;transition:.2s;
+}
+.car-arw:hover{background:rgba(0,0,0,.6)}
+.car-arw.l{left:10px}.car-arw.r{right:10px}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+/* ============ SECTIONS ============ */
+section{padding:clamp(40px,6vw,72px) 0}
+.sec-head{text-align:center;margin-bottom:clamp(22px,4vw,40px)}
+.sec-head h2{font-size:clamp(1.6rem,3.6vw,2.4rem);margin:6px 0 8px;color:var(--green-d)}
+.sec-head .tag{color:var(--sun-d);font-weight:700;letter-spacing:.14em;font-size:.78rem;text-transform:uppercase}
+.sec-head p{color:var(--ink-soft);max-width:640px;margin:0 auto;font-size:.95rem}
+
+/* save banner */
+.savebanner{
+  background:linear-gradient(90deg,#fff8e1,#ffe0b2);border-bottom:1px solid var(--line);
+  padding:12px 16px;display:none;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center;
+}
+.savebanner.show{display:flex}
+.savebanner b{color:var(--soil)}
+
+/* ============ GAME LAYOUT ============ */
+#game{background:
+  radial-gradient(circle at 8px 8px, rgba(46,125,50,.06) 2px, transparent 3px);
+  background-size:26px 26px;}
+.gamelayout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,.9fr);gap:22px;align-items:start}
+@media(max-width:1020px){.gamelayout{grid-template-columns:1fr}}
+
+/* BOARD */
+.boardwrap{position:relative}
+.board{
+  display:grid;grid-template-columns:repeat(15,1fr);grid-template-rows:repeat(15,1fr);
+  width:min(100%,820px);aspect-ratio:1/1;margin:0 auto;
+  background:var(--board);border:3px solid var(--soil);border-radius:20px;
+  box-shadow:var(--shadow), inset 0 0 0 6px rgba(255,255,255,.5);
+  overflow:hidden;position:relative;
+}
+.tile{
+  position:relative;background:var(--tile);border:1px solid var(--line);
+  cursor:pointer;overflow:hidden;display:flex;flex-direction:column;
+  transition:box-shadow .15s, filter .15s;user-select:none;
+}
+.tile:hover{filter:brightness(.94);z-index:3;box-shadow:inset 0 0 0 2px var(--sun)}
+.gbar{height:16%;min-height:7px;background:#ccc;flex:none}
+.tbody{flex:1;display:flex;flex-direction:column;padding:2px 3px;gap:1px;min-height:0}
+.tname{font-size:clamp(4.5px,.78vw,8.5px);font-weight:700;line-height:1.08;letter-spacing:.01em;color:#37474f;
+  overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}
+.tprice{font-size:clamp(4.5px,.72vw,8px);color:var(--ink-soft);font-weight:600;margin-top:auto}
+.tspecial{display:grid;place-items:center;text-align:center;padding:2px}
+.tspecial .ico{font-size:clamp(11px,1.9vw,20px);line-height:1}
+.tspecial .lbl{font-size:clamp(4.5px,.7vw,8px);font-weight:800;color:var(--ink-soft);letter-spacing:.02em;margin-top:2px}
+.townr{position:absolute;bottom:1px;left:2px;right:2px;display:flex;gap:1.5px;height:4px}
+.townr i{flex:1;border-radius:2px}
+.tokrow{position:absolute;top:2px;right:2px;display:flex;gap:1px;flex-wrap:wrap;max-width:90%;justify-content:flex-end}
+.bldrow{position:absolute;bottom:4px;right:2px;font-size:clamp(5px,.9vw,9px);letter-spacing:-1px}
+.tile.mort{background:#e0e0e0!important}
+.tile .num{
+  position:absolute;top:1px;left:2px;font-size:clamp(4px,.6vw,7px);color:#b0bec5;font-weight:700;
+}
+.center{
+  grid-area:2/2/15/15;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:clamp(6px,1vw,14px);text-align:center;padding:clamp(8px,2vw,24px);position:relative;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(255,193,7,.18) 0 30%, transparent 31%),
+    repeating-linear-gradient(45deg, rgba(46,125,50,.045) 0 14px, transparent 14px 28px);
+}
+.center .flogo{font-size:clamp(30px,5vw,58px);animation:floaty 3.4s ease-in-out infinite}
+.center h2{margin:0;font-size:clamp(1.1rem,2.6vw,2rem);color:var(--green-d);letter-spacing:.02em;line-height:1.05}
+.center .sub{font-size:clamp(.6rem,1.2vw,.85rem);color:var(--ink-soft);font-weight:600;letter-spacing:.18em;text-transform:uppercase}
+.potbox{
+  background:#fff;border:2px dashed var(--sun-d);border-radius:14px;padding:6px 16px;
+  font-weight:700;color:var(--soil);font-size:clamp(.7rem,1.4vw,1rem);
+}
+.dice{display:flex;gap:clamp(8px,1.6vw,16px)}
+.die{
+  width:clamp(38px,6.4vw,58px);height:clamp(38px,6.4vw,58px);background:#fff;border:2px solid #cfd8dc;
+  border-radius:12px;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:14%;
+  box-shadow:0 5px 12px rgba(0,0,0,.22);
+}
+.die.rolling{animation:shake .55s ease infinite}
+@keyframes shake{
+  0%,100%{transform:rotate(0) translateY(0)}
+  25%{transform:rotate(-14deg) translateY(-6px)}
+  50%{transform:rotate(10deg) translateY(2px)}
+  75%{transform:rotate(-6deg) translateY(-3px)}
+}
+.pip{width:70%;height:70%;border-radius:50%;background:#37474f;place-self:center;visibility:hidden}
+.die[data-v="1"] .pip:nth-child(5),
+.die[data-v="2"] .pip:nth-child(1),.die[data-v="2"] .pip:nth-child(9),
+.die[data-v="3"] .pip:nth-child(1),.die[data-v="3"] .pip:nth-child(5),.die[data-v="3"] .pip:nth-child(9),
+.die[data-v="4"] .pip:nth-child(1),.die[data-v="4"] .pip:nth-child(3),.die[data-v="4"] .pip:nth-child(7),.die[data-v="4"] .pip:nth-child(9),
+.die[data-v="5"] .pip:nth-child(1),.die[data-v="5"] .pip:nth-child(3),.die[data-v="5"] .pip:nth-child(5),.die[data-v="5"] .pip:nth-child(7),.die[data-v="5"] .pip:nth-child(9),
+.die[data-v="6"] .pip:nth-child(1),.die[data-v="6"] .pip:nth-child(3),.die[data-v="6"] .pip:nth-child(4),.die[data-v="6"] .pip:nth-child(6),.die[data-v="6"] .pip:nth-child(7),.die[data-v="6"] .pip:nth-child(9)
+{visibility:visible}
+.prompt{
+  min-height:clamp(30px,4.6vw,48px);max-width:min(90%,520px);font-size:clamp(.72rem,1.5vw,.98rem);
+  font-weight:600;color:var(--ink);background:#fff;border-radius:14px;padding:8px 14px;
+  border:1px solid var(--line);box-shadow:0 3px 10px rgba(0,0,0,.08);
+}
+.turntag{
+  display:inline-flex;align-items:center;gap:8px;background:var(--green-l);border:1.5px solid var(--green);
+  color:var(--green-d);border-radius:999px;padding:6px 16px;font-weight:800;font-size:clamp(.72rem,1.4vw,.95rem);
+}
+.tokens-layer{position:absolute;inset:0;pointer-events:none;z-index:5}
+.token{
+  position:absolute;width:clamp(16px,2.6vw,26px);height:clamp(16px,2.6vw,26px);
+  display:grid;place-items:center;font-size:clamp(11px,1.8vw,17px);
+  transition:left .34s ease, top .34s ease;border-radius:50%;
+  background:#fff;border:2px solid var(--pc,#2e7d32);box-shadow:0 3px 8px rgba(0,0,0,.3);
+  animation:tokPop .35s ease;
+}
+@keyframes tokPop{from{transform:scale(.3)}to{transform:scale(1)}}
+.token.activeTok{box-shadow:0 0 0 3px #ffe082,0 3px 10px rgba(0,0,0,.4);z-index:9}
+.bankruptTok{filter:grayscale(1);opacity:.45}
+
+/* SIDE PANEL */
+.panel{display:flex;flex-direction:column;gap:14px}
+.pcard{
+  background:#fff;border-radius:var(--radius);box-shadow:0 6px 20px rgba(0,0,0,.09);
+  border:1px solid var(--line);overflow:hidden;
+}
+.pcard .hd{
+  padding:10px 16px;background:linear-gradient(90deg,var(--green),#43a047);color:#fff;
+  font-weight:800;display:flex;align-items:center;gap:8px;font-size:.92rem;
+}
+.pcard .bd{padding:12px 14px}
+.prow{
+  display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:12px;border:1.5px solid transparent;
+  transition:.2s;margin-bottom:6px;background:#fafcf7;
+}
+.prow.current{border-color:var(--sun);background:#fffde7;box-shadow:0 3px 10px rgba(249,168,37,.25)}
+.prow.bankrupt{opacity:.5;filter:grayscale(.8)}
+.prow .avatar{font-size:22px;width:36px;height:36px;display:grid;place-items:center;border-radius:10px;background:#fff;border:2px solid var(--pc,#2e7d32)}
+.prow .nm{font-weight:700;font-size:.9rem;line-height:1.1}
+.prow .nm small{display:block;font-weight:600;color:var(--ink-soft);font-size:.68rem}
+.prow .cash{margin-left:auto;text-align:right;font-family:'Baloo 2';font-weight:700;font-size:1.02rem;color:var(--green-d);white-space:nowrap}
+.prow .cash.neg{color:#c62828}
+.gdots{display:flex;gap:3px;margin-top:3px;flex-wrap:wrap}
+.gdots b{width:9px;height:9px;border-radius:3px;opacity:.35}
+.gdots b.full{opacity:1;box-shadow:0 0 0 1.5px #fff inset}
+.logbox{height:220px;overflow-y:auto;font-size:.78rem;display:flex;flex-direction:column;gap:5px}
+.logbox div{padding:5px 9px;border-radius:9px;background:#f4f7f1;line-height:1.35}
+.logbox div:nth-child(odd){background:#eef4ea}
+.logbox .t{color:#90a4ae;font-weight:700;font-size:.66rem;margin-right:5px}
+.ctrlgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.ctrlgrid .btn{width:100%}
+.btn.roll{grid-column:1/-1;padding:15px;font-size:1.02rem}
+.srvstamp{text-align:center;font-size:.7rem;color:var(--ink-soft);font-weight:600;grid-column:1/-1;cursor:pointer}
+
+/* ============ MODALS ============ */
+.ovl{
+  position:fixed;inset:0;background:rgba(20,30,20,.55);backdrop-filter:blur(3px);
+  z-index:1000;display:none;align-items:center;justify-content:center;padding:16px;
+}
+.ovl.show{display:flex}
+.mbox{
+  background:var(--cream);border-radius:22px;max-width:460px;width:100%;max-height:88vh;overflow-y:auto;
+  box-shadow:0 30px 70px rgba(0,0,0,.45);animation:mIn .3s ease;border:3px solid var(--sun);
+}
+@keyframes mIn{from{transform:translateY(24px) scale(.96);opacity:0}to{transform:none;opacity:1}}
+.mbox .mh{padding:14px 20px;background:linear-gradient(90deg,var(--green),var(--green-d));color:#fff;font-weight:800;
+  display:flex;align-items:center;gap:10px;font-size:1rem;border-radius:18px 18px 0 0}
+.mbox .mb{padding:16px 20px;font-size:.9rem}
+.mbox .mf{padding:0 20px 18px;display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.deed{border:2.5px solid #5d4037;border-radius:16px;overflow:hidden;background:#fffef7;margin-bottom:12px}
+.deed .dh{padding:10px;text-align:center;color:#3e2723;font-weight:800;font-family:'Baloo 2';font-size:1.05rem;
+  text-transform:uppercase;letter-spacing:.04em}
+.deed .db{padding:10px 14px;font-size:.84rem}
+.deed .db table{width:100%;border-collapse:collapse}
+.deed .db td{padding:3px 0;border-bottom:1px dashed rgba(0,0,0,.1)}
+.deed .db td:last-child{text-align:right;font-weight:700}
+.setup-p{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;margin-bottom:8px;
+  background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.setup-p input{border:1.5px solid #cfd8dc;border-radius:9px;padding:8px 10px;font-family:inherit;font-size:.9rem;width:100%}
+.seg{display:flex;background:#eceff1;border-radius:10px;overflow:hidden}
+.seg button{border:none;background:transparent;padding:7px 12px;font-weight:700;font-size:.75rem;cursor:pointer;color:var(--ink-soft)}
+.seg button.on{background:var(--green);color:#fff}
+.countpick{display:flex;gap:8px;justify-content:center;margin-bottom:14px}
+.countpick button{
+  width:46px;height:46px;border-radius:14px;border:2px solid var(--line);background:#fff;
+  font-family:'Baloo 2';font-size:1.3rem;font-weight:800;cursor:pointer;color:var(--ink-soft);transition:.15s;
+}
+.countpick button.on{background:var(--sun);border-color:var(--sun-d);color:#3e2723;transform:scale(1.1)}
+.cardmodal .bigicon{text-align:center;font-size:56px;animation:floaty 2s ease-in-out infinite}
+.cardmodal .cardtxt{background:#fff;border:2px solid var(--line);border-radius:14px;padding:14px;text-align:center;
+  font-size:.95rem;font-weight:600;margin:10px 0;line-height:1.5}
+
+/* sell rows in debt/manage modal */
+.srow{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:11px;
+  padding:8px 10px;margin-bottom:7px;font-size:.82rem}
+.srow .grow{flex:1;min-width:0}
+.srow b{display:block;font-size:.85rem}
+.srow small{color:var(--ink-soft)}
+.debtbig{background:#ffebee;border:2px solid #ef5350;color:#b71c1c;border-radius:12px;padding:10px 14px;
+  font-weight:800;text-align:center;margin-bottom:12px;font-size:1.02rem}
+
+/* ============ ATTRACTIONS GRID ============ */
+.filters{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:22px}
+.filters button{
+  border:2px solid var(--line);background:#fff;border-radius:999px;padding:7px 16px;
+  font-weight:700;font-size:.78rem;cursor:pointer;color:var(--ink-soft);transition:.15s;
+}
+.filters button.on{color:#fff;border-color:transparent;box-shadow:0 4px 12px rgba(0,0,0,.18)}
+.attrgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.acard{
+  background:#fff;border-radius:16px;overflow:hidden;border:1px solid var(--line);
+  box-shadow:0 4px 14px rgba(0,0,0,.07);transition:transform .18s, box-shadow .18s;position:relative;
+}
+.acard:hover{transform:translateY(-4px);box-shadow:0 12px 26px rgba(0,0,0,.14)}
+.acard .top{height:9px}
+.acard .in{padding:12px 14px}
+.acard .em{font-size:30px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.18))}
+.acard h4{margin:6px 0 2px;font-size:.92rem;line-height:1.2;color:var(--ink)}
+.acard .cty{font-size:.72rem;color:var(--ink-soft);font-weight:600}
+.acard .pr{display:flex;justify-content:space-between;margin-top:9px;font-size:.78rem;font-weight:700;
+  border-top:1px dashed var(--line);padding-top:8px}
+.acard .pr span:last-child{color:var(--green-d)}
+.acard .gnum{position:absolute;top:14px;right:12px;font-size:.7rem;font-weight:800;color:#b0bec5}
+
+/* ============ HOW TO / FOOTER ============ */
+.howgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;max-width:980px;margin:0 auto}
+.howcard{background:#fff;border-radius:16px;padding:18px;border:1px solid var(--line);box-shadow:0 4px 14px rgba(0,0,0,.06)}
+.howcard .ic{font-size:30px}
+.howcard h4{margin:8px 0 6px;color:var(--green-d)}
+.howcard p{margin:0;font-size:.85rem;color:var(--ink-soft);line-height:1.55}
+footer{background:var(--soil);color:#efebe9;padding:34px 16px;text-align:center;font-size:.85rem}
+footer b{color:#ffe082}
+footer .ftclock{margin-top:6px;font-weight:600;color:#ffe082}
+details.faq{background:#fff;border:1px solid var(--line);border-radius:14px;padding:0;margin:0 auto 10px;max-width:760px;overflow:hidden}
+details.faq summary{cursor:pointer;padding:14px 18px;font-weight:700;list-style:none;display:flex;gap:10px;align-items:center}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq summary:after{content:"▾";margin-left:auto;color:var(--ink-soft);transition:.2s}
+details.faq[open] summary:after{transform:rotate(180deg)}
+details.faq .fa{padding:0 18px 14px;font-size:.88rem;color:var(--ink-soft);line-height:1.6}
+
+/* WIN OVERLAY */
+.winovl{position:fixed;inset:0;z-index:1100;display:none;align-items:center;justify-content:center;
+  background:rgba(15,40,15,.8);backdrop-filter:blur(4px);padding:16px}
+.winovl.show{display:flex}
+.winbox{background:linear-gradient(160deg,#fffde7,#ffe082);border-radius:26px;max-width:520px;width:100%;
+  padding:30px 26px;text-align:center;border:4px solid var(--sun-d);box-shadow:0 40px 80px rgba(0,0,0,.5);
+  animation:mIn .4s ease;max-height:90vh;overflow-y:auto}
+.winbox .trophy{font-size:70px;animation:floaty 1.6s ease-in-out infinite}
+.winbox h2{color:var(--green-d);margin:8px 0 4px;font-size:1.9rem}
+.winbox .wstats{background:#fff;border-radius:14px;padding:12px;margin:14px 0;font-size:.85rem}
+.winbox .wstats table{width:100%;border-collapse:collapse}
+.winbox .wstats td{padding:5px 4px;border-bottom:1px dashed rgba(0,0,0,.12)}
+.winbox .wstats td:last-child{text-align:right;font-weight:800;color:var(--green-d)}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:1150}
+
+/* toast */
+#toast{
+  position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);z-index:1200;
+  background:#263238;color:#fff;padding:12px 22px;border-radius:999px;font-weight:700;font-size:.88rem;
+  opacity:0;transition:.3s;pointer-events:none;box-shadow:0 10px 30px rgba(0,0,0,.4);max-width:92vw;text-align:center;
+}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media(max-width:640px){
+  .tile .tname{display:none}
+  .tile .tprice{font-size:4.5px;margin-top:auto}
+  .gbar{min-height:5px}
+  .tspecial .lbl{display:none}
+  .hero .wrap{grid-template-columns:1fr}
+  .clock{display:none}
+}
+@media(max-width:380px){
+  .tile .tprice{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<nav class="tnav">
+  <div class="inner">
+    <a class="brand" href="#home">
+      <span class="logo">🌻</span>
+      <span><b>Torres Farm Monopoly</b><small>46 ATTRACTIONS • NAIC, CAVITE</small></span>
+    </a>
+    <div class="navlinks" id="navlinks">
+      <a href="#home">🏠 Home</a>
+      <a href="#game">🎲 Maglaro</a>
+      <a href="#attractions">🗼 Attractions</a>
+      <a href="#howto">📖 Paano Laruin</a>
+      <span style="display:flex;gap:8px;margin-top:6px">
+        <button class="iconbtn" id="btnSound" title="Sound Effects">🔊</button>
+        <button class="iconbtn" id="btnMusic" title="Music">🎵</button>
+        <button class="iconbtn" id="btnVoice" title="AI Voice">🗣️</button>
+      </span>
+    </div>
+    <span class="clock" id="navClock">🕒 <span class="d"></span></span>
+    <button class="iconbtn burger" id="burger" title="Menu">☰</button>
+  </div>
+</nav>
+
+<!-- ================= SAVE BANNER ================= -->
+<div class="savebanner" id="saveBanner">
+  💾 <b>May na-save na laro!</b> <span id="saveBannerInfo" style="font-size:.85rem;color:var(--ink-soft)"></span>
+  <button class="btn green small" id="btnContinue">▶ Ipagpatuloy</button>
+  <button class="btn ghostd small" id="btnDiscard">🗑️ Burahin & Bagong Laro</button>
+</div>
+
+<!-- ================= HERO ================= -->
+<header class="hero" id="home">
+  <div class="wrap">
+    <div>
+      <span class="kicker">🌾 Welcome sa Torres Farm &amp; Resort — Naic, Cavite!</span>
+      <h1>Torres Farm <span>MONOPOLY</span></h1>
+      <p class="lead">Ang 46 na world-famous attractions — mula Eiffel Tower hanggang Bahay Kubo —
+        ay magiging mga properties mo! Bumili, bumuo ng cottages at resort hotels, mangulekta ng renta…
+        <b>Mag-iwan ng lahat ng kalaban para manalo!</b> 🎲</p>
+      <div class="stats">
+        <div class="stat"><b>46</b><small>Attractions</small></div>
+        <div class="stat"><b>8</b><small>Color Groups</small></div>
+        <div class="stat"><b>2–4</b><small>Players</small></div>
+        <div class="stat"><b>₱15,000</b><small>Starting Cash</small></div>
+      </div>
+      <div class="btnrow">
+        <a class="btn sun" href="#game">🎲 SIMULAN ANG LARO</a>
+        <a class="btn ghost" href="#howto">📖 Paano maglaro?</a>
+      </div>
+    </div>
+    <div class="carousel" id="carousel">
+      <div class="cslide s1 on"><div class="big">🎡</div><h3>46 World Attractions sa iisang farm!</h3><p>Windmill ng Netherlands, Bahay Kubo ng Pinas, Burj Khalifa ng Dubai… lahat nasa Torres Farm!</p></div>
+      <div class="cslide s2"><div class="big">🗿</div><h3>Ancient Wonders Zone</h3><p>Moai Statue, Pyramid &amp; Sphynx, Chichén Itzá, Stonehenge, Great Wall — mga properties na pinakamahal mong maagaw!</p></div>
+      <div class="cslide s3"><div class="big">🗼</div><h3>Europe Classics Row</h3><p>Eiffel Tower, Big Ben, Le Louvre — ang Boardwalk ng Torres Farm Monopoly. Rentang bongga!</p></div>
+      <div class="cslide s4"><div class="big">🎲</div><h3>Monopoly Mode</h3><p>2–4 players, dice, cottages → resort hotels, events, jail… KAPAG BANKRUPT, TALO KA. Panalo ang pinakamayaman sa pera at properties!</p></div>
+      <div class="cslide s5"><div class="big">🍧</div><h3>Food Trip &amp; Events</h3><p>Potato Corner, Mango Bliss, Master Siomai + 4 Events Places — may event cards sa laro na galing dito!</p></div>
+      <button class="car-arw l" id="carPrev" title="Previous">❮</button>
+      <button class="car-arw r" id="carNext" title="Next">❯</button>
+      <div class="car-dots" id="carDots"></div>
+    </div>
+  </div>
+</header>
+
+<!-- ================= GAME ================= -->
+<section id="game">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="tag">🎲 Monopoly Simulator</span>
+      <h2>Torres Farm Game Board</h2>
+      <p>I-click ang dice para mag-roll! Pumunta sa attraction na walang may-ari? Bumili ka agad.
+        Kung may-ari na — magbayad ka ng renta. Buo ang grupo? Bumuo ng 🏕️ cottages at 🏨 resort hotels!</p>
+    </div>
+
+    <div class="gamelayout">
+      <!-- BOARD -->
+      <div class="boardwrap">
+        <div class="board" id="board">
+          <div class="center">
+            <div class="flogo">🌻</div>
+            <h2>TORRES FARM</h2>
+            <div class="sub">46 Attractions • Naic Cavite</div>
+            <div class="potbox">🅿️ FREE PARKING POT: <span id="potAmt">₱0</span></div>
+            <div class="dice">
+              <div class="die" id="die1" data-v="1">
+                <div class="pip"></div><div class="pip"></div><div class="pip"></div>
+                <div class="pip"></div><div class="pip"></div><div class="pip"></div>
+                <div class="pip"></div><div class="pip"></div><div class="pip"></div>
+              </div>
+              <div class="die" id="die2" data-v="1">
+                <div class="pip"></div><div class="pip"></div><div class="pip"></div>
+                <div class="pip"></div><div class="pip"></div><div class="pip"></div>
+                <div class="pip"></div><div class="pip"></div><div class="pip"></div>
+              </div>
+            </div>
+            <div class="turntag" id="turnTag">🌻 Welcome sa Torres Farm!</div>
+            <div class="prompt" id="prompt">Pindutin ang “Roll Dice” para magsimula 🎲</div>
+          </div>
+          <!-- tiles injected by JS -->
+        </div>
+        <div class="tokens-layer" id="tokensLayer"></div>
+      </div>
+
+      <!-- SIDE PANEL -->
+      <div class="panel">
+        <div class="pcard">
+          <div class="hd">👥 Players</div>
+          <div class="bd" id="playersList">
+            <p style="color:var(--ink-soft);font-size:.85rem;margin:4px 0">Wala pang laro — pindutin ang <b>“Simulan ang Bagong Laro”</b> sa ibaba. 🎮</p>
+          </div>
+        </div>
+        <div class="pcard">
+          <div class="hd">🎮 Game Controls</div>
+          <div class="bd ctrlgrid">
+            <button class="btn green roll" id="btnRoll">🎲 ROLL DICE</button>
+            <button class="btn sun small" id="btnBuild">🏗️ Bumuo / I-manage</button>
+            <button class="btn ghostd small" id="btnEndGame">🏁 Tapusin &amp; Bilangin</button>
+            <button class="btn ghostd small" id="btnNewGame">🔄 Bagong Laro</button>
+            <button class="btn ghostd small" id="btnWipe">🗑️ Burahin ang Save</button>
+            <div class="srvstamp" id="saveStamp">💾 Auto-save: walang laro</div>
+          </div>
+        </div>
+        <div class="pcard">
+          <div class="hd">📜 Game Log</div>
+          <div class="bd logbox" id="logBox">
+            <div><span class="t">--:--</span>Maligayang pagdating! Handa na ang Torres Farm board. 🌻</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ATTRACTIONS ================= -->
+<section id="attractions" style="background:#f1f8e9">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="tag">🗼 Property Catalogue</span>
+      <h2>Ang 46 Attractions ng Torres Farm</h2>
+      <p>Ito ang mga properties sa Monopoly board! Bawat isa ay may presyo at renta.
+        Bilhin ang buong color group para makapag-build ng cottages at resort hotels.</p>
+    </div>
+    <div class="filters" id="filters"></div>
+    <div class="attrgrid" id="attrGrid"></div>
+  </div>
+</section>
+
+<!-- ================= HOW TO ================= -->
+<section id="howto">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="tag">📖 Game Guide</span>
+      <h2>Paano Maglaro?</h2>
+      <p>Simple lang — parang klasikong Monopoly pero Torres Farm edition!</p>
+    </div>
+    <div class="howgrid">
+      <div class="howcard"><div class="ic">🎲</div><h4>1. Mag-roll ng Dice</h4><p>Bawat turn, i-roll ang 2 dice. Doblihin mo ang dice? Karagdagang roll! Tatlong doble-sunod-sunod — ikulong ka! 👮</p></div>
+      <div class="howcard"><div class="ic">💰</div><h4>2. Bumili ng Attractions</h4><p>Kapag lumapag ka sa walang may-ari na attraction, pwede mong bilhin (hal. Bahay Kubo ₱1,100). Kapag may-ari na ng iba, magbayad ka ng renta!</p></div>
+      <div class="howcard"><div class="ic">🏨</div><h4>3. Bumuo ng Cottages &amp; Hotels</h4><p>Kapag kumpleto mo na ang isang color group, pwede ka nang bumuo: 4 🏕️ cottages tapos 1 🏨 Resort Hotel — aakyat nang todo ang renta!</p></div>
+      <div class="howcard"><div class="ic">🎁</div><h4>4. Opportunity &amp; Farm Chest</h4><p>May event cards na Torres-themed: minsan swerte (💰 kita), minsan may multa o ikulong ka. Watch out sa Free Parking pot!</p></div>
+      <div class="howcard"><div class="ic">💀</div><h4>5. Bankrupt = TALO!</h4><p>Kulang ang pera sa renta? Ibenta ang cottages/properties, pero kung talagang wala nang pambayad — <b>bankrupt ka at talo!</b></p></div>
+      <div class="howcard"><div class="ic">🏆</div><h4>6. Panalo!</h4><p>Tumira hanggang matira ka lang — o pindutin ang “Tapusin &amp; Bilangin”: <b>panalo ang pinakamalaking net worth (pera + properties + buildings)!</b></p></div>
+    </div>
+    <div style="margin-top:26px">
+      <details class="faq"><summary>💾 Naka-save ba ang laro ko kapag nag-refresh o offline?</summary><div class="fa">OO! Automatic na naka-save ang buong laro sa <b>localStorage</b> ng browser mo pagkatapos ng bawat galaw. Kahit mag-refresh ka, magsara ang browser, o mawalan ng internet — pagbalik mo, may banner na “Ipagpatuloy” para bumalik ka sa gabi nang eksakto kung nasaan ka.</div></details>
+      <details class="faq"><summary>🗑️ Paano burahin ang naka-save na laro?</summary><div class="fa">Pindutin ang “Burahin ang Save” sa Game Controls (o “Burahin &amp; Bagong Laro” sa banner sa taas). May confirmation muna bago tuluyang mabura — pagkatapos nun, bagong laro na ang magsisimula.</div></details>
+      <details class="faq"><summary>🗣️ Ano ang mga AI voice, music at sound effects?</summary><div class="fa">May built-in na AI narrator (web speech) na nag-a-announce ng mga nangyayari sa laro, may ambient farm music at mga sound effects (dice, barya, renta, panalo). Lahat ay may ON/OFF toggle sa navbar — at naka-save din ang setting mo. Kung offline, gumagana pa rin ang mga ito dahil local lang sila sa browser.</div></details>
+      <details class="faq"><summary>🤖 Pwede bang mag-isa lang ako (vs computer)?</summary><div class="fa">Pwede! Sa setup, piliin ang bilang ng players at i-set ang ibang seats na <b>BOT</b> — maglalaro sila mag-isa (mambibili, magbabayad ng renta, magbe-build). Suggestion: 1 human + 1–3 bots.</div></details>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div style="font-size:26px">🌻 🎲 🗼</div>
+  <div><b>Torres Farm Monopoly</b> — gawa with 💚 para sa mga Torrista!</div>
+  <div style="margin-top:6px;opacity:.8">46 Attractions • Events Places • Food Directory • Naic, Cavite</div>
+  <div class="ftclock" id="ftClock">🕒</div>
+</footer>
+
+<!-- ================= MODALS ================= -->
+<!-- Deed / Buy / Rent modal -->
+<div class="ovl" id="deedOvl">
+  <div class="mbox">
+    <div class="mh" id="deedH">🏷️ Title Deed</div>
+    <div class="mb" id="deedB"></div>
+    <div class="mf" id="deedF"></div>
+  </div>
+</div>
+
+<!-- Event card modal -->
+<div class="ovl" id="cardOvl">
+  <div class="mbox cardmodal">
+    <div class="mh" id="cardH">🎁 Farm Chest</div>
+    <div class="mb" id="cardB"></div>
+    <div class="mf" id="cardF"></div>
+  </div>
+</div>
+
+<!-- Generic action modal (jail, confirm, etc.) -->
+<div class="ovl" id="actOvl">
+  <div class="mbox">
+    <div class="mh" id="actH">👮</div>
+    <div class="mb" id="actB"></div>
+    <div class="mf" id="actF"></div>
+  </div>
+</div>
+
+<!-- Setup modal -->
+<div class="ovl" id="setupOvl">
+  <div class="mbox">
+    <div class="mh">🎮 Bagong Laro ng Torres Farm Monopoly</div>
+    <div class="mb">
+      <div class="countpick" id="countPick">
+        <button data-n="2">2</button><button data-n="3">3</button><button data-n="4" class="on">4</button>
+      </div>
+      <div id="setupRows"></div>
+      <p style="font-size:.75rem;color:var(--ink-soft);margin:10px 0 0">💡 I-set ang seat na <b>BOT</b> para mag-autoplay ang computer. Starting cash: <b>₱15,000</b> bawat isa. GO salary: <b>₱2,000</b>.</p>
+    </div>
+    <div class="mf">
+      <button class="btn ghostd" id="btnSetupCancel">Kanselahin</button>
+      <button class="btn green" id="btnSetupStart">🌻 SIMULAN!</button>
+    </div>
+  </div>
+</div>
+
+<!-- Manage / Build modal -->
+<div class="ovl" id="mgOvl">
+  <div class="mbox">
+    <div class="mh">🏗️ Bumuo / I-manage ang Ari-arian</div>
+    <div class="mb" id="mgB"></div>
+    <div class="mf"><button class="btn ghostd" id="mgClose">Sarado</button></div>
+  </div>
+</div>
+
+<!-- Win overlay -->
+<div class="winovl" id="winOvl">
+  <div class="winbox">
+    <div class="trophy">🏆</div>
+    <h2 id="winTitle">Panalo si Player 1!</h2>
+    <p id="winSub" style="font-weight:600;color:var(--soil)"></p>
+    <div class="wstats"><table id="winTable"></table></div>
+    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+      <button class="btn green" id="btnWinNew">🔄 Bagong Laro</button>
+      <button class="btn sun" id="btnWinClose">👀 Tingnan ang Board</button>
+    </div>
+  </div>
+</div>
+<canvas id="confetti"></canvas>
+<div id="toast"></div>
+<script>
+/* =========================================================
+   TORRES FARM MONOPOLY — 46 Attractions Edition
+   Data, audio, AI voice, storage, clock, carousel
+   ========================================================= */
+'use strict';
+
+/* ---------- GROUPS (8 color groups, 46 attractions) ---------- */
+const GROUPS = {
+  brown:    {name:'Fairy Tale Land',   color:'#8d6e63', house:500,  txt:'#fff'},
+  lblue:    {name:'Cottage Row',       color:'#4fc3f7', house:500,  txt:'#063349'},
+  pink:     {name:'Asian Charm',       color:'#f48fb1', house:1000, txt:'#4a0e1e'},
+  orange:   {name:'Ancient Wonders',   color:'#ffb74d', house:1000, txt:'#4e2c00'},
+  red:      {name:'American Icons',    color:'#ef5350', house:1500, txt:'#fff'},
+  yellow:   {name:'Island Vibes',      color:'#ffee58', house:1500, txt:'#5d4a00'},
+  green:    {name:'Royal Landmarks',   color:'#66bb6a', house:2000, txt:'#0b3a10'},
+  navy:     {name:'Europe Classics',   color:'#5c6bc0', house:2000, txt:'#fff'},
+};
+const GROUP_ORDER = ['brown','lblue','pink','orange','red','yellow','green','navy'];
+
+/* Classic Monopoly rent tables (price: [base, h1, h2, h3, h4, hotel]) — will be x10 pesos */
+const CLASSIC = {
+  60:[2,10,30,90,160,250],   80:[4,20,60,180,320,450],
+  100:[6,30,90,270,400,550], 120:[8,40,100,300,450,600],
+  140:[10,50,150,450,625,750],160:[12,60,180,500,700,900],
+  180:[14,70,200,550,750,950],200:[16,80,220,600,800,1000],
+  220:[18,90,250,700,875,1050],240:[20,100,300,750,925,1100],
+  260:[22,110,330,800,975,1150],280:[24,120,360,850,1025,1200],
+  300:[26,130,390,900,1100,1275],320:[28,150,450,1000,1200,1400],
+  350:[35,175,500,1100,1300,1500],400:[50,200,600,1400,1700,2000],
+};
+function rentTable(price){
+  const k = price/10, keys = Object.keys(CLASSIC).map(Number).sort((a,b)=>a-b);
+  if (CLASSIC[k]) return CLASSIC[k].map(v=>v*10);
+  let lo = keys[0], hi = keys[keys.length-1];
+  for (const key of keys){ if (key < k) lo = key; else { hi = key; break; } }
+  const a = CLASSIC[lo], b = CLASSIC[hi], t = (k-lo)/(hi-lo);
+  return a.map((v,i)=>{ const scaled=(v+(b[i]-v)*t)*10; return Math.round(scaled/10)*10; });
+}
+
+/* ---------- 46 ATTRACTIONS (from Torres_Farm_Resort_Complete_Guide.docx) ---------- */
+/* board index: where it sits on the 56-tile loop */
+const ATTRACTIONS = [
+  {n:12, name:'Heinzels Wintermarchen', cty:'Germany',        f:'🇩🇪', ic:'👧', g:'brown',  pr:600},
+  {n:17, name:"Aladdin's Castle",       cty:'Fiction',        f:'🧚', ic:'🧞', g:'brown',  pr:600},
+  {n:18, name:'Sultan Palace',          cty:'Turkey',         f:'🇹🇷', ic:'👑', g:'brown',  pr:700},
+  {n:24, name:'Cottage of Seven Dwarfs',cty:'Fiction',        f:'🧚', ic:'⛏️', g:'brown',  pr:700},
+  {n:25, name:"Cinderalla's Castle",    cty:'Hongkong',       f:'🇭🇰', ic:'👠', g:'brown',  pr:800},
+  {n:15, name:'Christmas Village',      cty:'Czech Republic', f:'🇨🇿', ic:'🎄', g:'brown',  pr:800},
+  {n:29, name:'Cabin House',            cty:'Germany',        f:'🇩🇪', ic:'🏕️', g:'lblue', pr:900},
+  {n:30, name:'Candy House',            cty:'Germany',        f:'🇩🇪', ic:'🍬', g:'lblue', pr:900},
+  {n:31, name:'Gingerbread House',      cty:'Germany',        f:'🇩🇪', ic:'🧁', g:'lblue', pr:1000},
+  {n:33, name:'Igloo',                  cty:'Canada',         f:'🇨🇦', ic:'🧊', g:'lblue', pr:1000},
+  {n:39, name:'Country House',          cty:'U.S.A.',         f:'🇺🇸', ic:'🚜', g:'lblue', pr:1000},
+  {n:40, name:'Modern Farm House',      cty:'U.S.A.',         f:'🇺🇸', ic:'🏡', g:'lblue', pr:1100},
+  {n:5,  name:'Bahay Kubo',             cty:'Philippines',    f:'🇵🇭', ic:'🛖', g:'pink',   pr:1100},
+  {n:6,  name:'Legoland',               cty:'Malaysia',       f:'🇲🇾', ic:'🧱', g:'pink',   pr:1100},
+  {n:11, name:'Torii Gate',             cty:'Japan',          f:'🇯🇵', ic:'⛩️', g:'pink',   pr:1200},
+  {n:26, name:'Merlion',                cty:'Singapore',      f:'🇸🇬', ic:'🦁', g:'pink',   pr:1200},
+  {n:28, name:'Garden of Morning Calm', cty:'Korea',          f:'🇰🇷', ic:'🌸', g:'pink',   pr:1200},
+  {n:45, name:'Golden Bridge',          cty:'Vietnam',        f:'🇻🇳', ic:'🌉', g:'pink',   pr:1300},
+  {n:3,  name:'Moai Statue',            cty:'Chile',          f:'🇨🇱', ic:'🗿', g:'orange', pr:1300},
+  {n:7,  name:'Old Greece Temple',      cty:'Greece',         f:'🇬🇷', ic:'🏺', g:'orange', pr:1400},
+  {n:21, name:'Pyramid & Sphynx',       cty:'Egypt',          f:'🇪🇬', ic:'🐪', g:'orange', pr:1400},
+  {n:37, name:'Chichén Itzá',           cty:'Mexico',         f:'🇲🇽', ic:'🔺', g:'orange', pr:1400},
+  {n:38, name:'Stonehenge',             cty:'England',        f:'🇬🇧', ic:'🪨', g:'orange', pr:1500},
+  {n:23, name:'Great Wall',             cty:'China',          f:'🇨🇳', ic:'🐉', g:'orange', pr:1500},
+  {n:8,  name:'Urban Lights (LACMA)',   cty:'U.S.A.',         f:'🇺🇸', ic:'💡', g:'red',    pr:1500},
+  {n:9,  name:'7 Magic Mountains',      cty:'U.S.A.',         f:'🇺🇸', ic:'⛰️', g:'red',    pr:1500},
+  {n:19, name:'Bethesda Fountain',      cty:'U.S.A.',         f:'🇺🇸', ic:'⛲', g:'red',    pr:1600},
+  {n:20, name:'Statue of Liberty',      cty:'U.S.A.',         f:'🇺🇸', ic:'🗽', g:'red',    pr:1600},
+  {n:32, name:'Victorian House',        cty:'U.S.A.',         f:'🇺🇸', ic:'🏘️', g:'red',    pr:1600},
+  {n:42, name:'White House',            cty:'U.S.A.',         f:'🇺🇸', ic:'🦅', g:'red',    pr:1700},
+  {n:13, name:'Hawaii',                 cty:'U.S.A.',         f:'🇺🇸', ic:'🌺', g:'yellow', pr:1800},
+  {n:10, name:'Sydney Opera House',     cty:'Australia',      f:'🇦🇺', ic:'🎭', g:'yellow', pr:1800},
+  {n:36, name:'Old San Juan',           cty:'Puerto Rico',    f:'🇵🇷', ic:'🌴', g:'yellow', pr:1900},
+  {n:46, name:'Rio de Janeiro',         cty:'Brazil',         f:'🇧🇷', ic:'🌄', g:'yellow', pr:1900},
+  {n:22, name:'Santorini',              cty:'Greece',         f:'🇬🇷', ic:'🏖️', g:'yellow', pr:2000},
+  {n:14, name:'Ummayad Palace',         cty:'Jordan',         f:'🇯🇴', ic:'🕌', g:'green',  pr:2000},
+  {n:16, name:'Dubai Villa',            cty:'U.A.E.',         f:'🇦🇪', ic:'🏜️', g:'green',  pr:2100},
+  {n:41, name:'Burj Khalifa',           cty:'U.A.E.',         f:'🇦🇪', ic:'🏙️', g:'green',  pr:2100},
+  {n:35, name:'Bethlehem',              cty:'Israel',         f:'🇮🇱', ic:'🌟', g:'green',  pr:2200},
+  {n:44, name:'Way of the Cross',       cty:'Jerusalem',      f:'🇮🇱', ic:'✝️', g:'green',  pr:2200},
+  {n:1,  name:'Windmill',               cty:'Netherlands',    f:'🇳🇱', ic:'🌬️', g:'navy',   pr:2400},
+  {n:2,  name:'Arch de Triompe',        cty:'France',         f:'🇫🇷', ic:'🏛️', g:'navy',   pr:2400},
+  {n:4,  name:'Eiffel Tower',           cty:'France',         f:'🇫🇷', ic:'🗼', g:'navy',   pr:2800},
+  {n:27, name:'Leaning Tower of Pisa',  cty:'Italy',          f:'🇮🇹', ic:'📐', g:'navy',   pr:2800},
+  {n:34, name:'Big Ben',                cty:'London',         f:'🇬🇧', ic:'🕰️', g:'navy',   pr:3200},
+  {n:43, name:'Le Louvre',              cty:'France',         f:'🇫🇷', ic:'🖼️', g:'navy',   pr:4000},
+];
+
+/* ---------- SPECIAL TILES ---------- */
+const GO_SALARY = 2000, START_CASH = 15000, JAIL_FINE = 500, INCOME_TAX = 1200, LUXURY_TAX = 1000;
+
+/* Board: 56 tiles. Property tiles reference ATTRACTIONS array position. */
+function buildBoard(){
+  const B = new Array(56).fill(null);
+  B[0]={t:'go'}; B[14]={t:'jail'}; B[28]={t:'parking'}; B[42]={t:'gotojail'};
+  B[2]={t:'chest'}; B[4]={t:'incometax'}; B[7]={t:'chance'};
+  B[17]={t:'chest'}; B[33]={t:'chance'}; B[38]={t:'luxtax'};
+  ATTRACTIONS.forEach((a,i)=>{
+    const order=[1,3,5,6,8,9,10,11,12,13, 15,16,18,19,20,21,22,23,24,25,26,27, 29,30,31,32,34,35,36,37,39,40,41, 43,44,45,46,47,48,49, 50,51,52,53,54,55];
+    B[order[i]] = {t:'prop', a:i};
+  });
+  return B;
+}
+const BOARD = buildBoard();
+function groupTiles(g){ const r=[]; BOARD.forEach((t,i)=>{ if(t&&t.t==='prop'&&ATTRACTIONS[t.a].g===g) r.push(i); }); return r; }
+
+/* ---------- EVENT CARDS ---------- */
+const CHANCE = [
+  {ic:'👛', txt:'Nakakita ka ng nahulog na wallet sa Golden Bridge! Kita ng ₱1,500.', fx:{money:1500}},
+  {ic:'🎉', txt:'ADVANCE TO GO! Dumiretso ka sa GO at kumita ng ₱2,000!', fx:{moveTo:0,collectGo:true}},
+  {ic:'🗼', txt:'Photo shoot sa Eiffel Tower para sa sunset! Pumunta sa Eiffel Tower.', fx:{moveTo:52,collectGo:true}},
+  {ic:'🛺', txt:'Masyadong mabilis mag-p drive ng golf cart! Multa ₱300 sa pot.', fx:{money:-300,toPot:true}},
+  {ic:'📸', txt:'Free Time Capsule Photo Booth — ang ganda ng picture mo! (Walang bayad, pure swerte 😄)', fx:{}},
+  {ic:'⛈️', txt:'Bumabagyo! Cancelled ang mga event… pero bawat player nag-regalo sayo ng ₱200.', fx:{collectEach:200}},
+  {ic:'👮', txt:'NAHULI KANG NAG-CHEAT SA RING TOSS! Diretso JAIL ka!', fx:{jail:true}},
+  {ic:'🐱', txt:'Binigyan ka ng Cat Sanctuary ng Get-Out-of-Jail-Free pass! Itago mo yan.', fx:{jailFree:true}},
+  {ic:'🔄', txt:'Umuwi ka muna saglit… Balik 3 tiles pabalik.', fx:{back:3}},
+  {ic:'🎂', txt:'Birthday party sa Canadian Igloo! Bawat player magbigay sayo ng ₱300.', fx:{collectEach:300}},
+  {ic:'🏀', txt:'Champion ka sa Basketball Shoot Out! Premyo: ₱1,000!', fx:{money:1000}},
+  {ic:'🛠️', txt:'Maintenance time! Magbayad ng ₱250 sa bawat 🏕️ cottage at ₱1,000 sa bawat 🏨 hotel na may-ari ka.', fx:{perBuilding:[250,1000]}},
+];
+const CHEST = [
+  {ic:'🏦', txt:'Bank error sa favor mo! Kita ng ₱2,000!', fx:{money:2000}},
+  {ic:'🏥', txt:'Check-up sa Clinic / First Aid ng resort: bayad ₱1,000.', fx:{money:-1000,toPot:true}},
+  {ic:'🎊', txt:'May kinasal sa Vatican Multipurpose Hall! Upa sa events place: kita ₱1,200.', fx:{money:1200}},
+  {ic:'🛖', txt:'Field trip! Dumiretso sa BAHAY KUBO (kung dadaan ka sa GO, kumita ng ₱2,000).', fx:{moveTo:18,collectGo:true}},
+  {ic:'👣', txt:'Naligaw ka sa gubat… Balik 2 tiles.', fx:{back:2}},
+  {ic:'👮', txt:'Nagtago ka ng pandesal sa Candy House! Diretso JAIL!', fx:{jail:true}},
+  {ic:'🐱', txt:'Yung Get-Out-of-Jail-Free pass, naibigay ulit sayo ng Train Station!', fx:{jailFree:true}},
+  {ic:'🏆', txt:'Nanalo ka sa beauty contest ng Santorini! ₱150 mula sa bawat player.', fx:{collectEach:150}},
+  {ic:'🍟', txt:'Sale sa Potato Corner! Bawat player magbayad sayo ng ₱250.', fx:{collectEach:250}},
+  {ic:'🧾', txt:'Tax refund mula sa kay Boss Torres! Kita ₱500.', fx:{money:500}},
+  {ic:'✝️', txt:'Donasyon para sa Way of the Cross maintenance: ₱800.', fx:{money:-800,toPot:true}},
+  {ic:'🌾', txt:'Minanang lupa sa Naic! Kita ng ₱1,800!', fx:{money:1800}},
+];
+
+/* ---------- HELPERS ---------- */
+const $ = id => document.getElementById(id);
+const PESO = n => '₱' + Math.round(n).toLocaleString('en-PH');
+const sleep = ms => new Promise(r=>setTimeout(r,ms));
+const esc = s => String(s).replace(/[&<>"']/g, m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+
+/* ---------- TOAST ---------- */
+let toastTimer=null;
+function toast(msg){
+  const t=$('toast'); t.textContent=msg; t.classList.add('show');
+  clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove('show'),2600);
+}
+
+/* ---------- AUDIO (WebAudio, offline-safe) ---------- */
+let AC=null, musicNodes=null, sfxOn=true, musicOn=false, voiceOn=true;
+function ac(){ if(!AC){ try{ AC = new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } if(AC&&AC.state==='suspended') AC.resume(); return AC; }
+function tone(freq,dur,type='sine',vol=.18,when=0,slideTo=null){
+  const c=ac(); if(!c||!sfxOn&&!musicNodes) return;
+  const o=c.createOscillator(), g=c.createGain(); o.type=type;
+  o.frequency.setValueAtTime(freq,c.currentTime+when);
+  if(slideTo) o.frequency.exponentialRampToValueAtTime(slideTo,c.currentTime+when+dur);
+  g.gain.setValueAtTime(vol,c.currentTime+when);
+  g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+when+dur);
+  o.connect(g).connect(c.destination);
+  o.start(c.currentTime+when); o.stop(c.currentTime+when+dur+.05);
+}
+const SFX = {
+  click(){ tone(660,.07,'square',.10); },
+  dice(){ const c=ac(); if(!c) return; for(let i=0;i<6;i++) setTimeout(()=>tone(180+Math.random()*500,.05,'square',.07),i*70); },
+  step(){ tone(520,.05,'triangle',.09); },
+  buy(){ [523,659,784,1047].forEach((f,i)=>tone(f,.12,'sine',.16,i*.08)); },
+  cash(){ [784,1047,1319].forEach((f,i)=>tone(f,.1,'sine',.16,i*.07)); },
+  pay(){ tone(300,.25,'sawtooth',.12,0,150); },
+  jail(){ tone(150,.4,'sawtooth',.16); tone(150,.4,'sawtooth',.16,.15); },
+  card(){ tone(880,.08,'sine',.1); tone(1170,.1,'sine',.1,.09); },
+  win(){ [523,659,784,1047,1319,1568].forEach((f,i)=>tone(f,.22,'triangle',.2,i*.12)); },
+  lose(){ tone(392,.3,'sawtooth',.15,0,110); },
+  build(){ tone(440,.08,'square',.12); tone(550,.08,'square',.12,.09); tone(660,.12,'square',.12,.18); },
+  tax(){ tone(220,.3,'square',.12,0,180); },
+};
+function stopMusic(){ if(musicNodes){ clearInterval(musicNodes); musicNodes=null; } }
+function startMusic(){
+  const c=ac(); if(!c||musicNodes) return;
+  const scale=[262,294,330,392,440,523,587,659]; // C major pentatonic-ish
+  let i=0;
+  musicNodes=setInterval(()=>{
+    if(!musicOn||!AC) return;
+    const f=scale[Math.floor(Math.random()*scale.length)];
+    const o=AC.createOscillator(), g=AC.createGain();
+    o.type='sine'; o.frequency.value=f;
+    g.gain.setValueAtTime(.045,AC.currentTime);
+    g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+1.4);
+    o.connect(g).connect(AC.destination); o.start(); o.stop(AC.currentTime+1.5);
+    const o2=AC.createOscillator(), g2=AC.createGain();
+    o2.type='triangle'; o2.frequency.value=f/2;
+    g2.gain.setValueAtTime(.03,AC.currentTime);
+    g2.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+.9);
+    o2.connect(g2).connect(AC.destination); o2.start(); o2.stop(AC.currentTime+1);
+  },600);
+}
+
+/* ---------- AI VOICE (Web Speech API) ---------- */
+let VOICES=[];
+function loadVoices(){ try{ VOICES = speechSynthesis.getVoices()||[]; }catch(e){ VOICES=[]; } }
+if('speechSynthesis' in window){ loadVoices(); speechSynthesis.onvoiceschanged=loadVoices; }
+function speak(text){
+  if(!voiceOn||!('speechSynthesis' in window)) return;
+  try{
+    speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(text);
+    u.lang='fil-PH'; u.rate=1.04; u.pitch=1.05; u.volume=.9;
+    const v=VOICES.find(v=>/^fil/i.test(v.lang)) || VOICES.find(v=>/^(en-(PH|US|GB))/i.test(v.lang));
+    if(v) u.voice=v;
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+
+/* ---------- STORAGE (localStorage autosave) ---------- */
+const SAVE_KEY='torresMonoSaveV1', SET_KEY='torresMonoSetV1';
+function saveGame(silent=false){
+  try{
+    if(!G||!G.started) return;
+    G.savedAt = new Date().toISOString();
+    localStorage.setItem(SAVE_KEY, JSON.stringify(G));
+    $('saveStamp').textContent = '💾 Auto-save: ' + new Date(G.savedAt).toLocaleTimeString('en-PH');
+    if(!silent) $('saveBanner').classList.remove('show');
+  }catch(e){ console.warn('save failed',e); }
+}
+function loadSaved(){ try{ const s=localStorage.getItem(SAVE_KEY); return s?JSON.parse(s):null; }catch(e){ return null; } }
+function wipeSave(){ try{ localStorage.removeItem(SAVE_KEY); }catch(e){} $('saveStamp').textContent='💾 Auto-save: walang laro'; }
+function loadSettings(){
+  try{ const s=JSON.parse(localStorage.getItem(SET_KEY)||'{}');
+    if('sfxOn' in s) sfxOn=s.sfxOn; if('musicOn' in s) musicOn=s.musicOn; if('voiceOn' in s) voiceOn=s.voiceOn;
+  }catch(e){}
+}
+function saveSettings(){ try{ localStorage.setItem(SET_KEY, JSON.stringify({sfxOn,musicOn,voiceOn})); }catch(e){} }
+
+/* ---------- CLOCK (realtime stamp, Asia/Manila) ---------- */
+function tickClock(){
+  const now=new Date();
+  let ph;
+  try{ ph = now.toLocaleString('en-PH',{timeZone:'Asia/Manila',weekday:'short',year:'numeric',month:'short',day:'numeric',hour:'numeric',minute:'2-digit',second:'2-digit'}); }
+  catch(e){ ph = now.toLocaleString(); }
+  const el=$('navClock'); if(el) el.innerHTML='🕒 <span class="d">'+esc(ph)+' PHT</span>';
+  const f=$('ftClock'); if(f) f.textContent='🕒 '+ph+' (Philippine Time)';
+}
+setInterval(tickClock,1000); tickClock();
+
+/* ---------- NAV ---------- */
+$('burger').addEventListener('click',()=>{ SFX.click(); $('navlinks').classList.toggle('open'); });
+document.querySelectorAll('.navlinks a').forEach(a=>a.addEventListener('click',()=>$('navlinks').classList.remove('open')));
+
+/* ---------- SOUND / MUSIC / VOICE TOGGLES ---------- */
+function refreshToggleUI(){
+  $('btnSound').textContent = sfxOn?'🔊':'🔇'; $('btnSound').classList.toggle('off',!sfxOn);
+  $('btnMusic').textContent = musicOn?'🎵':'🎶'; $('btnMusic').classList.toggle('off',!musicOn);
+  $('btnVoice').textContent = voiceOn?'🗣️':'🤐'; $('btnVoice').classList.toggle('off',!voiceOn);
+}
+$('btnSound').addEventListener('click',()=>{ sfxOn=!sfxOn; saveSettings(); refreshToggleUI(); if(sfxOn) SFX.cash(); toast(sfxOn?'🔊 Sound effects: ON':'🔇 Sound effects: OFF'); });
+$('btnMusic').addEventListener('click',()=>{ musicOn=!musicOn; saveSettings(); refreshToggleUI(); if(musicOn){ ac(); startMusic(); toast('🎵 Farm music: ON'); } else { stopMusic(); toast('🎶 Farm music: OFF'); } });
+$('btnVoice').addEventListener('click',()=>{ voiceOn=!voiceOn; saveSettings(); refreshToggleUI(); if(voiceOn) speak('AI voice on! Welcome sa Torres Farm Monopoly!'); toast(voiceOn?'🗣️ AI Voice: ON':'🤐 AI Voice: OFF'); });
+document.addEventListener('pointerdown',()=>{ ac(); if(musicOn&&!musicNodes) startMusic(); },{once:true});
+
+/* ---------- CAROUSEL ---------- */
+(function(){
+  const slides=[...document.querySelectorAll('.cslide')], dots=$('carDots');
+  let idx=0, timer=null;
+  slides.forEach((_,i)=>{ const b=document.createElement('button'); b.className='cdot'+(i===0?' on':'');
+    b.onclick=()=>{go(i);restart();}; dots.appendChild(b); });
+  function go(i){ idx=(i+slides.length)%slides.length;
+    slides.forEach((s,j)=>s.classList.toggle('on',j===idx));
+    [...dots.children].forEach((d,j)=>d.classList.toggle('on',j===idx)); }
+  function restart(){ clearInterval(timer); timer=setInterval(()=>go(idx+1),4200); }
+  $('carPrev').onclick=()=>{SFX.click();go(idx-1);restart();};
+  $('carNext').onclick=()=>{SFX.click();go(idx+1);restart();};
+  let sx=0;
+  $('carousel').addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});
+  $('carousel').addEventListener('touchend',e=>{ const dx=e.changedTouches[0].clientX-sx;
+    if(Math.abs(dx)>40){ go(idx+(dx<0?1:-1)); restart(); } },{passive:true});
+  restart();
+})();
+
+/* ---------- ATTRACTIONS CATALOGUE GRID ---------- */
+(function(){
+  const grid=$('attrGrid'), filters=$('filters');
+  const mkBtn=(key,label,color)=>{
+    const b=document.createElement('button'); b.textContent=label;
+    if(key==='all'){ b.classList.add('on'); b.style.background='var(--green)'; b.style.color='#fff'; }
+    else { b.style.borderColor=color; b.style.color=color; }
+    b.onclick=()=>{ SFX.click();
+      [...filters.children].forEach(x=>{ x.classList.remove('on'); x.style.background='#fff';
+        if(x.dataset.k==='all'){x.style.background='var(--green)';x.style.color='#fff';} });
+      if(key==='all'){ b.classList.add('on'); b.style.background='var(--green)'; b.style.color='#fff'; }
+      else { b.classList.add('on'); b.style.background=color; b.style.color=color.includes('#ff')||['#4fc3f7','#f48fb1','#ffb74d','#ef5350','#ffee58','#66bb6a'].includes(color)?'#263238':'#fff'; }
+      [...grid.children].forEach(card=>{ card.style.display=(key==='all'||card.dataset.g===key)?'':'none'; });
+    };
+    b.dataset.k=key; return b;
+  };
+  filters.appendChild(mkBtn('all','🌟 LAHAT (46)','#2e7d32'));
+  GROUP_ORDER.forEach(g=>filters.appendChild(mkBtn(g, GROUPS[g].name+' ('+groupTiles(g).length+')', GROUPS[g].color)));
+  ATTRACTIONS.forEach((a,i)=>{
+    const g=GROUPS[a.g], rt=rentTable(a.pr);
+    const card=document.createElement('div'); card.className='acard'; card.dataset.g=a.g;
+    card.innerHTML = '<div class="top" style="background:'+g.color+'"></div><div class="in">'+
+      '<span class="gnum">#'+a.n+'</span>'+
+      '<div class="em">'+a.ic+'</div><h4>'+esc(a.name)+'</h4>'+
+      '<div class="cty">'+a.f+' '+esc(a.cty)+' • '+g.name+'</div>'+
+      '<div class="pr"><span>Presyo</span><span>'+PESO(a.pr)+'</span></div>'+
+      '<div class="pr"><span>Base renta</span><span>'+PESO(rt[0])+'</span></div>'+
+      '<div class="pr"><span>🏨 Hotel renta</span><span>'+PESO(rt[5])+'</span></div></div>';
+    grid.appendChild(card);
+  });
+})();
+</script>
+<script>
+/* =========================================================
+   TORRES FARM MONOPOLY — GAME ENGINE
+   ========================================================= */
+
+const TOKENS = ['🧢','🐔','🌻','🚜'];
+const PCOLORS = ['#e53935','#1e88e5','#8e24aa','#fb8c00'];
+const BOT_NAMES = ['Kuya Bot','Ate Bot','Lolo Bot'];
+let G = null; /* game state */
+
+/* ---------- BOARD STATIC RENDER ---------- */
+const TILE_META = {
+  go:{ic:'🎉',lbl:'GO!',sub:'Kita ₱2,000'},
+  jail:{ic:'🚔',lbl:'JAIL',sub:'Just visiting'},
+  parking:{ic:'🅿️',lbl:'FREE PARKING',sub:'Kunin ang pot!'},
+  gotojail:{ic:'👮',lbl:'GO TO JAIL',sub:'Diretso kulungan'},
+  chance:{ic:'❓',lbl:'OPPORTUNITY',sub:''},
+  chest:{ic:'🎁',lbl:'FARM CHEST',sub:''},
+  incometax:{ic:'🧾',lbl:'INCOME TAX',sub:'₱1,200'},
+  luxtax:{ic:'💎',lbl:'LUXURY TAX',sub:'₱1,000'},
+};
+function tilePos(i){ /* grid-area for 15x15 */
+  let r,c;
+  if(i<=13){ r=15; c=15-i; }
+  else if(i<=27){ c=1; r=15-(i-14); }
+  else if(i<=41){ r=1; c=1+(i-28); }
+  else { c=15; r=1+(i-42); }
+  return {r,c};
+}
+function renderBoardStatic(){
+  const board=$('board');
+  for(let i=55;i>=0;i--){
+    const p=tilePos(i), t=BOARD[i];
+    const el=document.createElement('div');
+    el.className='tile'; el.id='tile-'+i; el.style.gridArea=p.r+' / '+p.c;
+    el.dataset.i=i;
+    if(t.t==='prop'){
+      const a=ATTRACTIONS[t.a], g=GROUPS[a.g];
+      el.innerHTML='<div class="gbar" style="background:'+g.color+'"></div>'+
+        '<div class="tbody"><div class="tname">'+a.ic+' '+esc(a.name)+'</div>'+
+        '<div class="tprice">'+PESO(a.pr)+'</div></div>'+
+        '<div class="townr" id="own-'+i+'"></div><div class="bldrow" id="bld-'+i+'"></div>';
+    } else {
+      const m=TILE_META[t.t];
+      el.innerHTML='<div class="tspecial"><div class="ico">'+m.ic+'</div>'+
+        '<div class="lbl">'+m.lbl+(m.sub?'<br>'+m.sub:'')+'</div></div>';
+    }
+    el.addEventListener('click',()=>{ SFX.click(); showDeedInfo(i); });
+    board.appendChild(el);
+  }
+}
+
+/* ---------- TOKENS ---------- */
+function positionTokens(instant=false){
+  if(!G) return;
+  const board=$('board'), bw=board.offsetWidth, bh=board.offsetHeight;
+  G.players.forEach((p,pi)=>{
+    const tk=document.getElementById('tok-'+pi); if(!tk) return;
+    const el=$('tile-'+p.pos); if(!el) return;
+    const off=3+pi*7;
+    const lx=el.offsetLeft + Math.min(el.offsetWidth-24, off+2);
+    const ly=el.offsetTop + Math.min(el.offsetHeight-24, off+2);
+    if(instant){ tk.style.transition='none'; tk.style.left=(lx/bw*100)+'%'; tk.style.top=(ly/bh*100)+'%';
+      requestAnimationFrame(()=>{ tk.style.transition='left .34s ease, top .34s ease'; }); }
+    else { tk.style.left=(lx/bw*100)+'%'; tk.style.top=(ly/bh*100)+'%'; }
+    tk.classList.toggle('activeTok', pi===G.cur && !p.bankrupt);
+    tk.classList.toggle('bankruptTok', p.bankrupt);
+    tk.style.zIndex = pi===G.cur?9:5;
+  });
+}
+window.addEventListener('resize',()=>positionTokens(true));
+function renderTokens(){
+  const layer=$('tokensLayer'); layer.innerHTML='';
+  G.players.forEach((p,pi)=>{
+    const tk=document.createElement('div');
+    tk.className='token'; tk.id='tok-'+pi;
+    tk.style.setProperty('--pc',PCOLORS[pi]);
+    tk.style.borderColor=PCOLORS[pi];
+    tk.textContent=p.tok; tk.title=esc(p.name);
+    layer.appendChild(tk);
+  });
+  positionTokens(true);
+}
+
+/* ---------- BOARD STATE ---------- */
+function updateBoard(){
+  BOARD.forEach((t,i)=>{
+    if(!t||t.t!=='prop') return;
+    const own=$('own-'+i), bld=$('bld-'+i);
+    const o=G?G.owned[i]:-1;
+    own.innerHTML=''; if(bld) bld.textContent='';
+    if(G&&o>=0&&!G.players[o].bankrupt){
+      own.innerHTML='<i style="background:'+PCOLORS[o]+'"></i>';
+    }
+    if(G&&G.bld[i]===5) bld.textContent='🏨';
+    else if(G&&G.bld[i]>0) bld.textContent='🏕️'.repeat(G.bld[i]);
+  });
+  $('potAmt').textContent=PESO(G?G.pot:0);
+}
+
+/* ---------- PLAYERS PANEL ---------- */
+function renderPlayers(){
+  const box=$('playersList');
+  if(!G||!G.started){ box.innerHTML='<p style="color:var(--ink-soft);font-size:.85rem;margin:4px 0">Wala pang laro — pindutin ang <b>“Simulan ang Bagong Laro”</b> sa ibaba. 🎮</p>'; return; }
+  box.innerHTML='';
+  G.players.forEach((p,pi)=>{
+    const row=document.createElement('div');
+    row.className='prow'+(pi===G.cur&&!p.bankrupt?' current':'')+(p.bankrupt?' bankrupt':'');
+    row.style.setProperty('--pc',PCOLORS[pi]);
+    let chips='';
+    GROUP_ORDER.forEach(g=>{
+      const tiles=groupTiles(g);
+      const owned=tiles.filter(x=>G.owned[x]===pi).length;
+      if(owned>0) chips+='<b style="background:'+GROUPS[g].color+'" class="'+(owned===tiles.length?'full':'')+'" title="'+GROUPS[g].name+' '+owned+'/'+tiles.length+'"></b>';
+    });
+    const net=netWorth(pi);
+    row.innerHTML='<div class="avatar">'+p.tok+'</div>'+
+      '<div class="nm">'+esc(p.name)+(p.human?'':' <span style="font-size:.62rem;background:#37474f;color:#fff;border-radius:6px;padding:1px 5px">BOT</span>')+
+      (p.jail?' <span title="Nasa kulungan">🔒</span>':'')+(p.jailFree?' <span title="May jail pass">🎫</span>':'')+
+      (p.bankrupt?' <span style="color:#c62828;font-size:.7rem">💀 BANKRUPT</span>':'')+
+      '<div class="gdots">'+chips+'</div></div>'+
+      '<div class="cash'+(p.cash<0?' neg':'')+'">'+PESO(p.cash)+'<small style="display:block;font-size:.62rem;color:var(--ink-soft)">net '+PESO(net)+'</small></div>';
+    box.appendChild(row);
+  });
+}
+
+/* ---------- LOG ---------- */
+function addLog(icon,txt){
+  const time=new Date().toLocaleTimeString('en-PH',{hour:'2-digit',minute:'2-digit'});
+  if(G) G.log.push({t:time,m:icon+' '+txt});
+  const box=$('logBox');
+  const d=document.createElement('div');
+  d.innerHTML='<span class="t">'+time+'</span>'+icon+' '+txt;
+  box.appendChild(d); box.scrollTop=box.scrollHeight;
+  while(box.children.length>60) box.removeChild(box.firstChild);
+}
+function renderSavedLog(){
+  $('logBox').innerHTML='';
+  (G.log||[]).slice(-40).forEach(l=>{
+    const d=document.createElement('div');
+    d.innerHTML='<span class="t">'+esc(l.t)+'</span>'+l.m; /* l.m may contain our own <b> tags */
+    $('logBox').appendChild(d);
+  });
+  $('logBox').scrollTop=$('logBox').scrollHeight;
+}
+
+/* ---------- MODAL SYSTEM (promise-based) ---------- */
+function modal(oavl,h,b,f,buttons,autoMs){
+  return new Promise(res=>{
+    const ovl=$(oavl), mh=$(h), mb=$(b), mf=$(f);
+    mh.style.pointerEvents='auto'; mf.style.pointerEvents='auto';
+    let done=false;
+    const finish=v=>{ if(done) return; done=true; ovl.classList.remove('show'); res(v); };
+    mf.innerHTML='';
+    buttons.forEach(bt=>{
+      const el=document.createElement('button');
+      el.className='btn '+(bt.cls||'green'); el.innerHTML=bt.label;
+      el.onclick=()=>{ SFX.click(); finish(bt.id); };
+      mf.appendChild(el);
+    });
+    ovl.classList.add('show');
+    if(autoMs) setTimeout(()=>finish(buttons[0]?buttons[0].id:null),autoMs);
+  });
+}
+function showAction(title,html,buttons,auto){
+  $('actH').textContent=title; $('actB').innerHTML=html;
+  return modal('actOvl','actH','actB','actF',buttons,auto);
+}
+function showCardModal(kind,card,auto){
+  const title=(kind==='chance'?'❓ OPPORTUNITY!':'🎁 FARM CHEST!');
+  $('cardH').textContent=title;
+  $('cardB').innerHTML='<div class="bigicon">'+card.ic+'</div><div class="cardtxt">'+card.txt+'</div>';
+  return modal('cardOvl','cardH','cardB','cardF',[{id:'ok',label:'Ayos! 👌',cls:'green'}],auto);
+}
+function deedHTML(ti,owner){
+  const t=BOARD[ti], a=ATTRACTIONS[t.a], g=GROUPS[a.g], rt=rentTable(a.pr);
+  const oName = owner>=0 ? G.players[owner].name : null;
+  const b=G?G.bld[ti]:0;
+  let rentRows='';
+  const labels=['Base renta','May 1 🏕️','May 2 🏕️','May 3 🏕️','May 4 🏕️','🏨 Resort Hotel'];
+  labels.forEach((L,i)=>{ rentRows+='<tr><td>'+L+'</td><td>'+PESO(rt[i])+'</td></tr>'; });
+  return '<div class="deed"><div class="dh" style="background:'+g.color+';color:'+g.txt+'">'+a.ic+' TITLE DEED<br>'+esc(a.name.toUpperCase())+'</div><div class="db">'+
+    '<div style="text-align:center;font-size:.78rem;color:var(--ink-soft);margin-bottom:6px">'+a.f+' '+esc(a.cty)+' • '+g.name+' • Attraction #'+a.n+'</div>'+
+    '<table><tr><td><b>Presyo ng lupa</b></td><td>'+PESO(a.pr)+'</td></tr>'+rentRows+
+    '<tr><td>Cost ng 🏕️/🏨</td><td>'+PESO(g.house)+'</td></tr>'+
+    '<tr><td><b>Mortgage value (benta ½)</b></td><td>'+PESO(a.pr/2)+'</td></tr></table>'+
+    '<div style="margin-top:8px;font-size:.78rem">👤 May-ari: <b>'+(oName?esc(oName)+' <span style="color:'+PCOLORS[owner]+'">●</span>':'— walang may-ari —')+'</b>'+
+    (b===5?' • 🏨 Resort Hotel!':b>0?' • '+'🏕️'.repeat(b):'')+
+    '<br>💡 <i>Kapag buo ang color group mo, DOBLEHIN ang base renta!</i></div></div></div>';
+}
+function showDeedModal(ti,buttons,auto){ $('deedH').textContent='🏷️ '+ATTRACTIONS[BOARD[ti].a].name; $('deedB').innerHTML=deedHTML(ti,G?G.owned[ti]:-1); return modal('deedOvl','deedH','deedB','deedF',buttons,auto); }
+function showDeedInfo(ti){
+  if(!BOARD[ti]||BOARD[ti].t!=='prop'){ const t=BOARD[ti]; const m=TILE_META[t.t];
+    showAction(m.ic+' '+m.lbl,'<div style="text-align:center;font-size:2.4rem">'+m.ic+'</div><p style="text-align:center;font-weight:600">'+specialInfo(t.t)+'</p>',
+      [{id:'ok',label:'Sige!',cls:'green'}]); return; }
+  const owner=G?G.owned[ti]:-1;
+  const buttons=[];
+  showDeedModal(ti,[{id:'ok',label:'Sarado',cls:'ghostd'}]);
+}
+function specialInfo(t){
+  switch(t){
+    case 'go': return 'Dumadaan ka rito? Kita ng '+PESO(GO_SALARY)+'! 💰';
+    case 'jail': return 'Bisita lang… o nasa loob ka na? 🔒';
+    case 'parking': return 'Kunin ang buong pot ng mga multa at taxes!';
+    case 'gotojail': return 'Diretso jail. Walang salary!';
+    case 'chance': return 'Pindutin ang dice ng swerte — Opportunity card!';
+    case 'chest': return 'Farm Chest — kabutihang loob ng Torres Farm.';
+    case 'incometax': return 'Bayaran ang '+PESO(INCOME_TAX)+' tax sa pot.';
+    case 'luxtax': return 'Bongga ka! Bayaran ang '+PESO(LUXURY_TAX)+' luxury tax sa pot.';
+  }
+  return '';
+}
+
+/* ---------- MONEY / ASSETS ---------- */
+function assetsValue(pi){
+  let v=0;
+  BOARD.forEach((t,i)=>{
+    if(t.t!=='prop'||G.owned[i]!==pi) return;
+    const a=ATTRACTIONS[t.a], g=GROUPS[a.g];
+    v+=a.pr/2; v+=(G.bld[i]===5?5:G.bld[i])*g.house/2;
+  });
+  return Math.round(v);
+}
+function netWorth(pi){
+  let v=G.players[pi].cash;
+  BOARD.forEach((t,i)=>{
+    if(t.t!=='prop'||G.owned[i]!==pi) return;
+    const a=ATTRACTIONS[t.a], g=GROUPS[a.g];
+    v+=a.pr; v+=(G.bld[i]===5?5:G.bld[i])*g.house;
+  });
+  return Math.round(v);
+}
+/* pay money; returns 'ok' | 'bankrupt' */
+async function pay(pi, amount, opts={}){
+  const p=G.players[pi];
+  p.cash-=amount;
+  if(opts.toPot) G.pot+=amount;
+  if(opts.toPlayer!=null) G.players[opts.toPlayer].cash+=amount;
+  renderPlayers(); updateBoard();
+  if(p.cash<0){ await settleDebt(pi, opts.toPlayer!=null?opts.toPlayer:null); return 'ok'; }
+  return 'ok';
+}
+function gain(pi,amount,reason){
+  G.players[pi].cash+=amount; renderPlayers(); updateBoard();
+  addLog('💰','<b>'+esc(G.players[pi].name)+'</b> kumita ng '+PESO(amount)+(reason?' — '+reason:''));
+}
+function sellAsset(ti){ /* sell buildings first, then land, at half value */
+  const t=BOARD[ti], a=ATTRACTIONS[t.a], g=GROUPS[a.g], pi=G.owned[ti];
+  let back=0;
+  if(G.bld[ti]===5){ back+=5*g.house/2; G.bld[ti]=0; }
+  else if(G.bld[ti]>0){ back+=G.bld[ti]*g.house/2; G.bld[ti]=0; }
+  else { back+=a.pr/2; G.owned[ti]=-1; }
+  G.players[pi].cash+=Math.round(back);
+  addLog('🏷️','Ibinenta ni <b>'+esc(G.players[pi].name)+'</b> si '+esc(a.name)+' (bahagi: '+PESO(back)+')');
+  renderPlayers(); updateBoard();
+  return Math.round(back);
+}
+async function settleDebt(pi, creditor){
+  const p=G.players[pi];
+  const need=()=>-p.cash;
+  addLog('⚠️','<b>'+esc(p.name)+'</b> kulang ang pera! ('+PESO(p.cash)+') Kailangan magbenta…');
+  speak(p.name+', kulang ang pera mo! Kailangan magbenta ng assets.');
+  /* enough assets? */
+  if(p.cash+assetsValue(pi) < need()){ await bankrupt(pi,creditor); return; }
+  if(p.human){
+    let resolved=false;
+    while(!resolved){
+      await new Promise(res=>{
+        let done=false; const finish=()=>{ if(done)return; done=true; $('actOvl').classList.remove('show'); res(); };
+        const debt=need();
+        $('actH').textContent='💀 DEBT ALERT!';
+        $('actB').innerHTML='<div class="debtbig">Utal mo: '+PESO(debt)+'</div>'+
+          '<p style="font-size:.82rem;margin:0 0 8px">Ibenta ang cottages (½ halaga) o properties (½ presyo) para makabayad:</p>'+
+          buildSellList(pi)+'<div style="text-align:center;font-size:.8rem;color:var(--ink-soft)">Cash: <b>'+PESO(p.cash)+'</b></div>';
+        $('actF').innerHTML='';
+        const b1=document.createElement('button'); b1.className='btn sun'; b1.textContent='⚡ Auto-liquidate lahat';
+        b1.onclick=()=>{ SFX.click();
+          while(p.cash<need() && p.cash+assetsValue(pi)>=need()){
+            const ti=cheapestAsset(pi); if(ti<0) break; sellAsset(ti);
+          }
+          renderDebtDone();
+        };
+        const b2=document.createElement('button'); b2.className='btn green'; b2.textContent='✅ Bayad na!'; b2.id='debtPayBtn';
+        b2.onclick=()=>{ finish(); };
+        $('actF').append(b1,b2);
+        function renderDebtDone(){ if(p.cash>=need()||p.cash+assetsValue(pi)<need()) b2.disabled=false; else b2.disabled=true; }
+        $('actOvl').classList.add('show');
+        renderDebtDone();
+        wireSellButtons(pi,()=>{ $('actB').innerHTML='<div class="debtbig">Utal mo: '+PESO(need())+'</div>'+
+          '<p style="font-size:.82rem;margin:0 0 8px">Ibenta ang cottages (½ halaga) o properties (½ presyo) para makabayad:</p>'+
+          buildSellList(pi)+'<div style="text-align:center;font-size:.8rem;color:var(--ink-soft)">Cash: <b>'+PESO(p.cash)+'</b></div>';
+          renderDebtDone(); });
+      });
+      if(p.cash>=0) resolved=true;
+      else if(p.cash+assetsValue(pi)<need()){ await bankrupt(pi,creditor); resolved=true; }
+    }
+    if(!p.bankrupt&&p.cash>=0){
+      addLog('✅','Nakabayad si <b>'+esc(p.name)+'</b>! Nakaligtas sa bankrupt… 💪');
+      renderPlayers(); updateBoard(); saveGame();
+    }
+    return;
+  } else {
+    /* BOT auto-liquidate */
+    while(p.cash<need() && p.cash+assetsValue(pi)>=need()){ sellAsset(cheapestAsset(pi)); }
+    if(p.cash<need()){ await bankrupt(pi,creditor); return; }
+    addLog('✅','Nakabayad si BOT <b>'+esc(p.name)+'</b> pagkatapos magbenta ng assets!');
+    renderPlayers(); updateBoard(); saveGame();
+    await sleep(600);
+  }
+}
+function buildSellList(pi){
+  const p=G.players[pi]; let html='';
+  BOARD.forEach((t,i)=>{
+    if(t.t!=='prop'||G.owned[i]!==pi) return;
+    const a=ATTRACTIONS[t.a], g=GROUPS[a.g];
+    const hasB=G.bld[i]>0;
+    const val=hasB?Math.round((G.bld[i]===5?5:G.bld[i])*g.house/2):Math.round(a.pr/2);
+    html+='<div class="srow"><span>'+a.ic+'</span><div class="grow"><b>'+esc(a.name)+'</b>'+
+      '<small>'+(G.bld[i]===5?'🏨 Resort Hotel':hasB?'🏕️'.repeat(G.bld[i]):'Lupa')+' → '+PESO(val)+'</small></div>'+
+      '<button class="btn ghostd small" data-sell="'+i+'">💰 Ibenta</button></div>';
+  });
+  if(!html) html='<p style="text-align:center;color:#c62828;font-weight:700">WALA KA NANG MAIBENTA… 💀</p>';
+  return html;
+}
+function wireSellButtons(pi,after){
+  document.querySelectorAll('[data-sell]').forEach(b=>{
+    b.onclick=()=>{ SFX.pay(); sellAsset(+b.dataset.sell); renderPlayers(); after&&after(); };
+  });
+}
+function cheapestAsset(pi){
+  let best=-1,bv=Infinity;
+  BOARD.forEach((t,i)=>{
+    if(t.t!=='prop'||G.owned[i]!==pi) return;
+    const a=ATTRACTIONS[t.a], g=GROUPS[a.g];
+    const v=(G.bld[i]===5?5:G.bld[i])*g.house; /* prefer selling buildings first */
+    if(v>0 && v<bv){ bv=v; best=i; }
+  });
+  if(best>=0) return best;
+  let bl=-1,bp=Infinity;
+  BOARD.forEach((t,i)=>{ if(t.t==='prop'&&G.owned[i]===pi&&G.bld[i]===0){ const a=ATTRACTIONS[t.a]; if(a.pr<bp){bp=a.pr;bl=i;} } });
+  return bl;
+}
+async function bankrupt(pi,creditor){
+  const p=G.players[pi];
+  /* transfer assets */
+  BOARD.forEach((t,i)=>{
+    if(t.t!=='prop'||G.owned[i]!==pi) return;
+    const g=GROUPS[ATTRACTIONS[t.a].g];
+    if(G.bld[i]===5){ if(creditor!=null) G.players[creditor].cash+=Math.round(5*g.house/2); }
+    else if(G.bld[i]>0){ if(creditor!=null) G.players[creditor].cash+=Math.round(G.bld[i]*g.house/2); }
+    G.bld[i]=0;
+    G.owned[i] = (creditor!=null && !G.players[creditor].bankrupt) ? creditor : -1;
+  });
+  if(p.cash>0&&creditor!=null){ G.players[creditor].cash+=p.cash; }
+  p.cash=0; p.bankrupt=true; p.jail=false;
+  addLog('💀','<b>'+esc(p.name)+'</b> ay BANKRUPT na! Talo na ang laro niya. '+(creditor!=null?'Napunta kay <b>'+esc(G.players[creditor].name)+'</b> ang assets!':''));
+  speak(p.name+' ay bankrupt na! Talo!');
+  SFX.lose();
+  renderPlayers(); updateBoard(); positionTokens(true); saveGame();
+  await sleep(400);
+  await checkWin();
+}
+
+/* ---------- BUILD / MANAGE ---------- */
+function canBuild(pi,ti){
+  const t=BOARD[ti], g=GROUPS[ATTRACTIONS[t.a].g];
+  return groupTiles(g).every(x=>G.owned[x]===pi);
+}
+function buildOn(ti){
+  const t=BOARD[ti], g=GROUPS[ATTRACTIONS[t.a].g], pi=G.owned[ti];
+  const cost=g.house;
+  if(G.players[pi].cash<cost) return false;
+  if(G.bld[ti]>=5) return false;
+  G.players[pi].cash-=cost;
+  G.bld[ti]=G.bld[ti]===4?5:G.bld[ti]+1;
+  const what=G.bld[ti]===5?'🏨 RESORT HOTEL':'🏕️ cottage #'+G.bld[ti];
+  addLog('🏗️','<b>'+esc(G.players[pi].name)+'</b> nag-build ng '+what+' sa '+esc(ATTRACTIONS[t.a].name)+' ('+PESO(cost)+')');
+  SFX.build(); renderPlayers(); updateBoard(); saveGame();
+  return true;
+}
+function openManage(){
+  if(!G||!G.started||G.phase!=='idle'){ toast('Teka lang — hindi pwede ngayon! ⏳'); return; }
+  const pi=G.cur; const p=G.players[pi];
+  if(!p.human){ toast('Si BOT ang naglalaro — auto na siya! 🤖'); return; }
+  $('mgB').innerHTML='<p style="font-size:.8rem;color:var(--ink-soft);margin:0 0 10px">Cash: <b>'+PESO(p.cash)+'</b>. Pwede kang mag-build <b>kapag buo</b> ang color group. Ibalik ang cottage sa ½ halaga.</p>'+
+    manageHTML(pi);
+  wireManageButtons(pi);
+  $('mgOvl').classList.add('show');
+}
+function manageHTML(pi){
+  let html='';
+  let hasAny=false;
+  GROUP_ORDER.forEach(gk=>{
+    const tiles=groupTiles(gk);
+    if(!tiles.every(x=>G.owned[x]===pi)) return;
+    hasAny=true;
+    const g=GROUPS[gk];
+    html+='<div style="border:2px solid '+g.color+';border-radius:14px;padding:10px;margin-bottom:10px;background:#fff">'+
+      '<b style="color:'+g.color+'">'+g.name+'</b> <small>(build: '+PESO(g.house)+')</small>';
+    tiles.forEach(ti=>{
+      const a=ATTRACTIONS[BOARD[ti].a];
+      const b=G.bld[ti];
+      const lbl=b===5?'🏨 Hotel':b>0?'🏕️×'+b:'—';
+      html+='<div class="srow"><span>'+a.ic+'</span><div class="grow"><b>'+esc(a.name)+'</b><small>'+lbl+'</small></div>';
+      if(b<5) html+='<button class="btn green small" data-build="'+ti+'">🏗️ +'+PESO(g.house)+'</button>';
+      if(b>0) html+='<button class="btn ghostd small" data-sellb="'+ti+'">↩️ Ibalik (+'+PESO((b===5?5:b)*g.house/2)+')</button>';
+      html+='</div>';
+    });
+    html+='</div>';
+  });
+  /* sellable properties */
+  let sellable='';
+  BOARD.forEach((t,i)=>{
+    if(t.t==='prop'&&G.owned[i]===pi&&G.bld[i]===0) sellable+='<div class="srow"><span>'+ATTRACTIONS[t.a].ic+'</span><div class="grow"><b>'+esc(ATTRACTIONS[t.a].name)+'</b><small>Benta sa bangko: '+PESO(ATTRACTIONS[t.a].pr/2)+'</small></div><button class="btn ghostd small" data-sellp="'+i+'">💰 Benta</button></div>';
+  });
+  if(sellable) html+='<div style="margin-top:8px"><b style="font-size:.85rem">🏷️ Ibenta ang lupa (½ presyo):</b>'+sellable+'</div>';
+  if(!hasAny&&!sellable) html='<p style="text-align:center">Wala ka pang properties. Mangulekta muna! 😅</p>';
+  return html;
+}
+function wireManageButtons(pi){
+  document.querySelectorAll('[data-build]').forEach(b=>b.onclick=()=>{ if(buildOn(+b.dataset.build)) openManageRefresh(pi); else toast('Kulang ang pera! 💸'); });
+  document.querySelectorAll('[data-sellb]').forEach(b=>b.onclick=()=>{ const ti=+b.dataset.sellb; const g=GROUPS[ATTRACTIONS[BOARD[ti].a].g];
+    const back=Math.round((G.bld[ti]===5?5:G.bld[ti])*g.house/2);
+    G.players[pi].cash+=back; G.bld[ti]=G.bld[ti]===5?4:G.bld[ti]-1;
+    addLog('↩️','Bumawi si <b>'+esc(G.players[pi].name)+'</b> ng building sa '+esc(ATTRACTIONS[BOARD[ti].a].name)+' (+'+PESO(back)+')');
+    SFX.cash(); renderPlayers(); updateBoard(); openManageRefresh(pi); saveGame(); });
+  document.querySelectorAll('[data-sellp]').forEach(b=>b.onclick=()=>{ const ti=+b.dataset.sellp; sellAsset(ti); openManageRefresh(pi); saveGame(); });
+}
+function openManageRefresh(pi){ $('mgB').innerHTML='<p style="font-size:.8rem;color:var(--ink-soft);margin:0 0 10px">Cash: <b>'+PESO(G.players[pi].cash)+'</b>. Pwede kang mag-build <b>kapag buo</b> ang color group. Ibalik ang cottage sa ½ halaga.</p>'+manageHTML(pi); wireManageButtons(pi); updateBoard(); }
+$('mgClose').addEventListener('click',()=>{ SFX.click(); $('mgOvl').classList.remove('show'); });
+
+/* ---------- RENT ---------- */
+function computeRent(ti){
+  const t=BOARD[ti], a=ATTRACTIONS[t.a], o=G.owned[ti];
+  if(o<0||o===undefined) return 0;
+  const rt=rentTable(a.pr), b=G.bld[ti];
+  const monopoly=groupTiles(a.g).every(x=>G.owned[x]===o);
+  let rent=rt[Math.min(b,5)];
+  if(b===0&&monopoly) rent*=2;
+  return rent;
+}
+
+/* ---------- DICE & TURN ---------- */
+function setDice(a,b){
+  $('die1').dataset.v=a; $('die2').dataset.v=b;
+  $('die1').classList.remove('rolling'); $('die2').classList.remove('rolling');
+}
+async function rollAnim(){
+  $('die1').classList.add('rolling'); $('die2').classList.add('rolling');
+  SFX.dice();
+  for(let k=0;k<7;k++){ setDice(1+Math.floor(Math.random()*6),1+Math.floor(Math.random()*6)); await sleep(85); }
+  const a=1+Math.floor(Math.random()*6), b=1+Math.floor(Math.random()*6);
+  setDice(a,b);
+  return [a,b];
+}
+function curP(){ return G.players[G.cur]; }
+function nextAlive(from){
+  let i=from;
+  for(let k=0;k<G.players.length;k++){ i=(i+1)%G.players.length; if(!G.players[i].bankrupt) return i; }
+  return from;
+}
+function updateTurnUI(msg){
+  const p=curP();
+  $('turnTag').innerHTML=p.tok+' Turn ni <b>'+esc(p.name)+'</b>'+(p.human?'':(' <span style="font-size:.7rem">(BOT 🤖)</span>'));
+  $('btnRoll').disabled=!(G.phase==='idle'&&p.human&&!p.bankrupt);
+  $('btnBuild').disabled=!(G.phase==='idle'&&p.human&&!p.bankrupt);
+  if(msg) $('prompt').innerHTML=msg;
+}
+async function doRoll(){
+  if(!G||!G.started||G.phase!=='idle') return;
+  const p=curP();
+  G.phase='busy'; updateTurnUI();
+  const [d1,d2]=await rollAnim();
+  const dbl=d1===d2;
+  addLog('🎲','<b>'+esc(p.name)+'</b> nag-roll: '+d1+' + '+d2+(dbl?' — DOBLE! 🎉':''));
+  if(dbl) G.doubles++; else G.doubles=0;
+  if(G.doubles>=3){
+    addLog('👮','Tatlong doble sunod-sunod! Diretso JAIL si <b>'+esc(p.name)+'</b>!');
+    $('prompt').innerHTML='👮 3x doble — diretsong JAIL!';
+    await sendToJail(G.cur); G.doubles=0;
+    await endTurn(false); return;
+  }
+  await movePlayer(G.cur,d1+d2);
+  await resolveTile(G.cur);
+  if(G.phase==='ended') return;
+  const still=curP();
+  if(still.bankrupt){ await endTurn(false); return; }
+  if(dbl&&!still.jail){
+    G.phase='idle';
+    updateTurnUI('🎉 DOBLIHIN! Extra roll para kay <b>'+esc(still.name)+'</b>!');
+    toast('🎲 Doblihin! Extra roll!');
+    if(!still.human){ await sleep(1100); doRoll(); }
+    else saveGame();
+    return;
+  }
+  await endTurn(dbl);
+}
+async function endTurn(){
+  if(!G||!G.started) return;
+  if(await checkWin()) return;
+  G.doubles=0;
+  G.cur=nextAlive(G.cur);
+  G.turnNo++;
+  G.phase='idle';
+  renderPlayers(); updateTurnUI('Pindutin ang 🎲 Roll Dice para sa turn ni <b>'+esc(curP().name)+'</b>.');
+  if(!curP().human) $('prompt').innerHTML='🤖 Si <b>'+esc(curP().name)+'</b> (BOT) ang naglalaro… hintayin lang!';
+  speak('Turn ni '+curP().name+'.');
+  saveGame(true);
+  if(!curP().human){ await sleep(1300); if(G.phase==='idle') botTurn(); }
+}
+async function checkWin(){
+  const alive=G.players.map((p,i)=>p.bankrupt?-1:i).filter(i=>i>=0);
+  if(alive.length<=1){
+    G.phase='ended';
+    await showWin(alive.length===1?alive[0]:G.cur,'✅ Last player standing!');
+    return true;
+  }
+  return false;
+}
+
+/* ---------- MOVEMENT ---------- */
+async function movePlayer(pi,steps,backwards=false){
+  const p=G.players[pi];
+  for(let s=0;s<steps;s++){
+    p.pos=(p.pos+(backwards?55:1))%56;
+    positionTokens(); SFX.step();
+    if(p.pos===0&&!backwards){
+      p.cash+=GO_SALARY; renderPlayers();
+      addLog('🎉','Dumaan sa GO si <b>'+esc(p.name)+'</b>! Kita: '+PESO(GO_SALARY));
+    }
+    await sleep(backwards?260:300);
+  }
+  saveGame(true);
+}
+async function sendToJail(pi){
+  const p=G.players[pi];
+  p.pos=14; p.jail=true; p.jailT=0; G.doubles=0;
+  positionTokens(); SFX.jail();
+  addLog('🔒','Nakulong si <b>'+esc(p.name)+'</b>! (3 turns max, o magbayad ng '+PESO(JAIL_FINE)+')');
+  speak(p.name+', ikaw ay nakulong!');
+  renderPlayers(); saveGame(true);
+}
+
+/* ---------- TILE RESOLUTION ---------- */
+async function resolveTile(pi){
+  const p=G.players[pi], ti=p.pos, t=BOARD[ti];
+  updateBoard();
+  if(t.t==='prop'){
+    const a=ATTRACTIONS[t.a];
+    const owner=G.owned[ti];
+    if(owner===-1){
+      addLog('🚩','Lumapag si <b>'+esc(p.name)+'</b> sa '+a.ic+' <b>'+esc(a.name)+'</b> ('+PESO(a.pr)+') — walang may-ari!');
+      if(p.human){
+        const c=await showDeedModal(ti,[
+          {id:'buy',label:'💰 BUMILI — '+PESO(a.pr),cls:'sun'},
+          {id:'skip',label:'Laktawan 🙅',cls:'ghostd'}
+        ]);
+        if(G.phase==='ended') return;
+        if(c==='buy'){
+          if(p.cash>=a.pr){
+            p.cash-=a.pr; G.owned[ti]=pi;
+            addLog('🏷️','BINILI ni <b>'+esc(p.name)+'</b> si '+a.ic+' <b>'+esc(a.name)+'</b> para sa '+PESO(a.pr)+'!');
+            speak('Bumili si '+p.name+' ng '+a.name+'!');
+            SFX.buy(); renderPlayers(); updateBoard(); saveGame();
+            toast(p.tok+' '+p.name+' may-ari na ng '+a.name+'! 🏷️');
+          } else {
+            toast('Kulang ang pera mo para bumili! 💸');
+            addLog('💸','Kulang ang cash ni <b>'+esc(p.name)+'</b> para bumili.');
+          }
+        }
+      } else {
+        const want = p.cash-a.pr>=1200 || a.pr<=1000;
+        await showDeedModal(ti,[{id:'ok',label:'🤖 BOT decides…',cls:'ghostd'}],900);
+        if(want&&p.cash>=a.pr){
+          p.cash-=a.pr; G.owned[ti]=pi;
+          addLog('🏷️','BINILI ng BOT na si <b>'+esc(p.name)+'</b> si '+a.ic+' <b>'+esc(a.name)+'</b> ('+PESO(a.pr)+')!');
+          speak('Bumili si '+p.name+' ng '+a.name+'!');
+          SFX.buy(); renderPlayers(); updateBoard(); saveGame();
+        } else addLog('🙅','Hindi bumili si <b>'+esc(p.name)+'</b> (BOT).');
+      }
+    }
+    else if(owner===pi){
+      const b=G.bld[ti];
+      addLog('🏠','Sarili niyang property: '+a.ic+' <b>'+esc(a.name)+'</b>'+(b===5?' (🏨 Resort Hotel)':b>0?' ('+'🏕️'.repeat(b)+')':''));
+      $('prompt').innerHTML='🏠 Sarili mong property — walang renta!';
+      if(canBuild(pi,ti)) toast('💡 Buo ang group na ito! Pindutin ang “Bumuo / I-manage” para mag-build!');
+    }
+    else {
+      const rent=computeRent(ti), o=G.players[owner];
+      const b=G.bld[ti];
+      addLog('💸','May-ari si <b>'+esc(o.name)+'</b> ng '+a.ic+' <b>'+esc(a.name)+'</b>'+(b===5?' 🏨':b>0?' '+'🏕️'.repeat(b):'')+' — renta: '+PESO(rent)+'!');
+      speak('Bayad ka ng renta kay '+o.name+': '+rent+' pesos!');
+      SFX.pay();
+      const c=await showDeedModal(ti,[{id:'ok',label:'💸 BAYARAN — '+PESO(rent),cls:'sun'}],p.human?0:900);
+      if(G.phase==='ended') return;
+      await pay(pi,rent,{toPlayer:owner});
+      if(!G.players[pi].bankrupt) toast('💸 Nagbayad ka ng renta kay '+o.name+': '+PESO(rent));
+    }
+  }
+  else if(t.t==='chance'||t.t==='chest'){
+    const kind=t.t;
+    const deck=kind==='chance'?G.deckC:G.deckH;
+    if(!deck.length){ const src=kind==='chance'?CHANCE:CHEST; for(let i=0;i<src.length;i++) deck.push(i); shuffle(deck); }
+    const ci=deck.pop();
+    const card=(kind==='chance'?CHANCE:CHEST)[ci];
+    addLog(kind==='chance'?'❓':'🎁','<b>'+esc(p.name)+'</b> nag-draw ng '+(kind==='chance'?'Opportunity':'Farm Chest')+' card!');
+    SFX.card();
+    const c=await showCardModal(kind,card,p.human?0:1100);
+    if(G.phase==='ended') return;
+    await applyCard(pi,card);
+  }
+  else if(t.t==='incometax'){
+    addLog('🧾','Income Tax! Bayad ni <b>'+esc(p.name)+'</b>: '+PESO(INCOME_TAX)+' (sa Free Parking pot)');
+    speak('Income tax! Bayad ka ng '+INCOME_TAX+' pesos.');
+    SFX.tax();
+    await showAction('🧾 INCOME TAX','<div style="text-align:center;font-size:2.2rem">🧾</div><p style="text-align:center;font-weight:700">Bayad: '+PESO(INCOME_TAX)+' — mapupunta sa Free Parking pot! 🅿️</p>',[{id:'ok',label:'Bayad na 💸',cls:'sun'}],p.human?0:900);
+    if(G.phase==='ended') return;
+    await pay(pi,INCOME_TAX,{toPot:true});
+  }
+  else if(t.t==='luxtax'){
+    addLog('💎','Luxury Tax! Bayad ni <b>'+esc(p.name)+'</b>: '+PESO(LUXURY_TAX)+' (sa pot)');
+    speak('Luxury tax! Bayad ka ng '+LUXURY_TAX+' pesos.');
+    SFX.tax();
+    await showAction('💎 LUXURY TAX','<div style="text-align:center;font-size:2.2rem">💎</div><p style="text-align:center;font-weight:700">Ang bongga mo! Bayad: '+PESO(LUXURY_TAX)+' sa pot! 🅿️</p>',[{id:'ok',label:'Bayad na 💸',cls:'sun'}],p.human?0:900);
+    if(G.phase==='ended') return;
+    await pay(pi,LUXURY_TAX,{toPot:true});
+  }
+  else if(t.t==='parking'){
+    if(G.pot>0){
+      addLog('🅿️','Nakalapag sa FREE PARKING si <b>'+esc(p.name)+'</b>! Nakuha ang pot: '+PESO(G.pot)+'! 🎉');
+      speak('Free parking! Nakuha mo ang pot na '+G.pot+' pesos!');
+      SFX.cash();
+      await showAction('🅿️ FREE PARKING!','<div style="text-align:center;font-size:2.4rem">🅿️🎉</div><p style="text-align:center;font-weight:800;font-size:1.2rem">Kunin mo lahat: '+PESO(G.pot)+'!</p>',[{id:'ok',label:'SAKIN NA! 🤑',cls:'sun'}],p.human?0:900);
+      if(G.phase==='ended') return;
+      p.cash+=G.pot; G.pot=0;
+      renderPlayers(); updateBoard();
+    } else {
+      $('prompt').innerHTML='🅿️ Free Parking — walang laman ang pot, next time!';
+      addLog('🅿️','Free Parking si <b>'+esc(p.name)+'</b> — walang laman ang pot 🥲');
+    }
+  }
+  else if(t.t==='gotojail'){
+    addLog('👮','Lumapag si <b>'+esc(p.name)+'</b> sa GO TO JAIL! 👮');
+    await showAction('👮 GO TO JAIL!','<div style="text-align:center;font-size:2.6rem">👮🚔</div><p style="text-align:center;font-weight:700">Diretso kang JAIL — walang ₱2,000 salary!</p>',[{id:'ok',label:'Ayoko po! 😭',cls:'ghostd'}],p.human?0:800);
+    if(G.phase==='ended') return;
+    await sendToJail(pi);
+  }
+  else if(t.t==='jail'){
+    if(p.jail) $('prompt').innerHTML='🔒 Nasa kulungan ka pa rin…';
+    else $('prompt').innerHTML='🚔 Just visiting ang jail. libre lang ang photos! 📸';
+  }
+  else if(t.t==='go'){
+    addLog('🎉','EXAKTO sa GO si <b>'+esc(p.name)+'</b>! Swerte! 🍀');
+    $('prompt').innerHTML='🎉 Exaktong GO! +'+PESO(GO_SALARY)+' na (kasama na sa daanan)';
+  }
+  saveGame(true);
+}
+function shuffle(arr){ for(let i=arr.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [arr[i],arr[j]]=[arr[j],arr[i]]; } }
+
+/* ---------- CARDS ---------- */
+async function applyCard(pi,card){
+  const p=G.players[pi], fx=card.fx||{};
+  if(fx.money){
+    if(fx.money>0){ gain(pi,fx.money); }
+    else {
+      addLog('💸','<b>'+esc(p.name)+'</b>: '+card.txt);
+      SFX.pay();
+      await pay(pi,-fx.money,{toPot:!!fx.toPot});
+    }
+  }
+  if(fx.collectEach){
+    const others=G.players.map((q,qi)=>({q,qi})).filter(o=>!o.q.bankrupt&&o.qi!==pi);
+    let total=0;
+    for(const o of others){
+      const amt=Math.min(fx.collectEach,Math.max(0,o.q.cash+assetsValue(o.qi)));
+      o.q.cash-=fx.collectEach; G.players[pi].cash+=fx.collectEach; total+=fx.collectEach;
+      if(o.q.cash<0){ await settleDebt(o.qi,pi); if(G.phase==='ended') return; }
+    }
+    if(total>0){ addLog('🤑','Kumolekta si <b>'+esc(p.name)+'</b> ng kabuuang '+PESO(total)+' mula sa mga kalaban!'); SFX.cash(); }
+    renderPlayers(); updateBoard();
+  }
+  if(fx.moveTo!=null){
+    const steps=(fx.moveTo-p.pos+56)%56;
+    if(steps>0) await movePlayer(pi,steps);
+    else if(fx.moveTo===0&&p.pos!==0){ p.pos=0; positionTokens(); p.cash+=GO_SALARY; renderPlayers(); }
+    if(fx.moveTo!==42) await resolveTile(pi);
+    else await sendToJail(pi);
+    return;
+  }
+  if(fx.back){ await movePlayer(pi,fx.back,true); await resolveTile(pi); return; }
+  if(fx.jail){ await sendToJail(pi); return; }
+  if(fx.jailFree){ p.jailFree=true; addLog('🎫','May Get-Out-of-Jail-Free pass na si <b>'+esc(p.name)+'</b>!'); renderPlayers(); }
+  if(fx.perBuilding){
+    let cott=0,hot=0;
+    BOARD.forEach((t,i)=>{ if(t.t==='prop'&&G.owned[i]===pi){ if(G.bld[i]===5) hot++; else cott+=G.bld[i]; } });
+    const amt=cott*fx.perBuilding[0]+hot*fx.perBuilding[1];
+    if(amt>0){ addLog('🛠️','Bayad ni <b>'+esc(p.name)+'</b>: '+PESO(amt)+' ('+cott+' cottages, '+hot+' hotels)'); await pay(pi,amt,{toPot:true}); }
+    else addLog('🛠️','Wala pang buildings si <b>'+esc(p.name)+'</b> — libre! 😅');
+  }
+  saveGame(true);
+}
+
+/* ---------- JAIL TURN ---------- */
+async function jailTurn(pi){
+  const p=G.players[pi];
+  if(p.jailFree){
+    p.jailFree=false; p.jail=false;
+    addLog('🎫','Gumamit si <b>'+esc(p.name)+'</b> ng Get-Out-of-Jail-Free pass! Libreng lumabas!');
+    return 'free';
+  }
+  if(p.human){
+    const c=await showAction('🔒 NASA KULUNGAN KA!',
+      '<div style="text-align:center;font-size:2.4rem">🔒😟</div><p style="text-align:center;font-weight:600">Turn '+Math.min(p.jailT+1,3)+' ng 3. Pumili:</p>',
+      [{id:'pay',label:'💳 Magbayad ng '+PESO(JAIL_FINE),cls:'sun'},{id:'roll',label:'🎲 Try ng doble',cls:'green'}]);
+    if(c==='pay'){ await pay(pi,JAIL_FINE,{toPot:true}); p.jail=false; addLog('💳','Nagbayad si <b>'+esc(p.name)+'</b> ng '+PESO(JAIL_FINE)+' para makalabas!'); return 'free'; }
+    const [d1,d2]=await rollAnim();
+    if(d1===d2){ p.jail=false; addLog('🎲','DOBLE! ('+d1+'+'+d2+') Nakalabas si <b>'+esc(p.name)+'</b> at gagalaw!'); return 'free'; }
+    p.jailT++;
+    if(p.jailT>=3){
+      await pay(pi,JAIL_FINE,{toPot:true});
+      if(G.players[pi].bankrupt) return 'bankrupt';
+      p.jail=false;
+      addLog('💳','3 turns na! Bayad si <b>'+esc(p.name)+'</b> ng '+PESO(JAIL_FINE)+' at lumabas.');
+      return 'free';
+    }
+    addLog('🔒','Hindi doble ('+d1+'+'+d2+') — nasa kulungan pa rin si <b>'+esc(p.name)+'</b>.');
+    return 'stay';
+  } else {
+    await sleep(700);
+    if(p.cash>JAIL_FINE+2000){
+      await pay(pi,JAIL_FINE,{toPot:true});
+      if(G.players[pi].bankrupt) return 'bankrupt';
+      p.jail=false;
+      addLog('💳','Nagbayad agad si BOT <b>'+esc(p.name)+'</b> ng '+PESO(JAIL_FINE)+'! 💪');
+      return 'free';
+    }
+    const [d1,d2]=await rollAnim();
+    if(d1===d2){ p.jail=false; addLog('🎲','DOBLE! Nakalabas si BOT <b>'+esc(p.name)+'</b>!'); return 'free'; }
+    p.jailT++;
+    if(p.jailT>=3){
+      await pay(pi,JAIL_FINE,{toPot:true});
+      if(G.players[pi].bankrupt) return 'bankrupt';
+      p.jail=false; addLog('💳','Bayad si BOT <b>'+esc(p.name)+'</b> pagkatapos ng 3 turns.');
+      return 'free';
+    }
+    addLog('🔒','BOT <b>'+esc(p.name)+'</b> nananatiling nakakulong.');
+    return 'stay';
+  }
+}
+
+/* ---------- BOT TURN ---------- */
+async function botTurn(){
+  if(!G||G.phase!=='idle') return;
+  const p=curP();
+  if(p.bankrupt){ await endTurn(); return; }
+  /* maybe build */
+  botMaybeBuild(G.cur);
+  if(p.jail){
+    const r=await jailTurn(G.cur);
+    if(r==='stay'){ await endTurn(); return; }
+    if(r==='bankrupt'){ return; }
+  }
+  await sleep(500);
+  doRoll();
+}
+function botMaybeBuild(pi){
+  const p=G.players[pi];
+  GROUP_ORDER.forEach(gk=>{
+    const tiles=groupTiles(gk);
+    if(!tiles.every(x=>G.owned[x]===pi)) return;
+    const g=GROUPS[gk];
+    tiles.forEach(ti=>{
+      if(G.bld[ti]<5&&p.cash>g.house+2000&&Math.random()<.45){
+        if(buildOn(ti)) p.cash+=0;
+      }
+    });
+  });
+}
+
+/* ---------- HUMAN JAIL FLOW INTEGRATION ---------- */
+async function humanStartTurn(){
+  const p=curP();
+  if(p.jail){
+    G.phase='busy'; updateTurnUI('🔒 Nasa kulungan ka…');
+    const r=await jailTurn(G.cur);
+    if(r==='stay'||r==='bankrupt'){ await endTurn(); return; }
+    G.phase='idle'; updateTurnUI('🎉 Nakalabas ka! Roll na!');
+    saveGame();
+    return;
+  }
+  doRoll();
+}
+
+/* ---------- WIN ---------- */
+async function showWin(winnerIdx,reason){
+  G.phase='ended';
+  const ranks=G.players.map((p,i)=>({p,i,net:netWorth(i)})).sort((a,b)=>b.net-a.net);
+  const w=G.players[winnerIdx];
+  $('winTitle').textContent='🏆 PANALO SI '+w.name.toUpperCase()+'!';
+  $('winSub').textContent=reason+' Net worth: '+PESO(ranks[0].net);
+  $('winTable').innerHTML='<tr style="background:#fff8e1"><td>Player</td><td>💰 Cash</td><td>🏠 Props</td><td>🏗️ Bldgs</td><td><b>NET WORTH</b></td></tr>'+
+    ranks.map(r=>'<tr'+(r.i===winnerIdx?' style="background:#c8e6c9;font-weight:800"':'')+'><td>'+r.p.tok+' '+esc(r.p.name)+(r.p.bankrupt?' 💀':'')+'</td><td>'+PESO(r.p.cash)+'</td><td>'+BOARD.filter((t,ti)=>t.t==='prop'&&G.owned[ti]===r.i).length+'</td><td>'+BOARD.filter((t,ti)=>t.t==='prop'&&G.owned[ti]===r.i&&G.bld[ti]>0).length+'</td><td>'+PESO(r.net)+'</td></tr>').join('');
+  $('winOvl').classList.add('show');
+  SFX.win(); speak('Congratulations! Panalo si '+w.name+'! '+reason);
+  addLog('🏆','🎉 <b>'+esc(w.name)+'</b> ang PANALO! '+reason+' Net worth: '+PESO(ranks[0].net));
+  confettiBlast();
+  saveGame(true);
+  updateTurnUI('🏆 Tapos na ang laro! Panalo si <b>'+esc(w.name)+'</b>! 🎉');
+}
+function confettiBlast(){
+  const cv=$('confetti'), ctx=cv.getContext('2d');
+  cv.width=innerWidth; cv.height=innerHeight;
+  const colors=['#f9a825','#2e7d32','#e53935','#1e88e5','#8e24aa','#ffee58','#66bb6a'];
+  const parts=Array.from({length:150},()=>({
+    x:Math.random()*cv.width, y:-20-Math.random()*cv.height*.5,
+    w:6+Math.random()*8, h:8+Math.random()*10,
+    vy:2+Math.random()*3.5, vx:-1.5+Math.random()*3, rot:Math.random()*Math.PI, vr:-.1+Math.random()*.2,
+    c:colors[Math.floor(Math.random()*colors.length)]
+  }));
+  let t=0;
+  (function frame(){
+    ctx.clearRect(0,0,cv.width,cv.height);
+    parts.forEach(p=>{ p.x+=p.vx; p.y+=p.vy; p.rot+=p.vr;
+      ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.rot); ctx.fillStyle=p.c; ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h); ctx.restore(); });
+    t++;
+    if(t<330) requestAnimationFrame(frame); else ctx.clearRect(0,0,cv.width,cv.height);
+  })();
+}
+$('btnWinClose').addEventListener('click',()=>{ SFX.click(); $('winOvl').classList.remove('show'); });
+$('btnWinNew').addEventListener('click',()=>{ SFX.click(); $('winOvl').classList.remove('show'); wipeSave(); openSetup(); });
+
+/* ---------- END GAME (manual count) ---------- */
+$('btnEndGame').addEventListener('click',async()=>{
+  if(!G||!G.started){ toast('Wala pang laro! 🎮'); return; }
+  const c=await showAction('🏁 Tapusin ang Laro?',
+    '<p style="text-align:center;font-weight:600">Bibilangin ang <b>net worth</b> (pera + properties + buildings) ng lahat.<br>Panalo ang pinakamayaman! Sure ka na?</p>',
+    [{id:'yes',label:'🏁 OO, Bilangin!',cls:'sun'},{id:'no',label:'Tuloy pa kami! 🎲',cls:'ghostd'}]);
+  if(c==='yes'){ const ranks=G.players.map((p,i)=>({p,i,net:netWorth(i)})).sort((a,b)=>b.net-a.net); await showWin(ranks[0].i,'🏁 Bilang ng net worth!'); }
+});
+
+/* ---------- SETUP ---------- */
+let setupN=4;
+const SETUP_DEFS=[
+  {name:'Ikaw (Player 1)',human:true},{name:'Player 2',human:true},{name:'Player 3',human:true},{name:'Player 4',human:true}
+];
+function openSetup(){
+  $('setupOvl').classList.add('show');
+  renderSetupRows();
+}
+function renderSetupRows(){
+  const box=$('setupRows'); box.innerHTML='';
+  for(let i=0;i<setupN;i++){
+    const d=SETUP_DEFS[i];
+    const row=document.createElement('div'); row.className='setup-p';
+    row.innerHTML='<div class="avatar" style="font-size:20px;width:34px;height:34px;display:grid;place-items:center;border-radius:10px;border:2px solid '+PCOLORS[i]+'">'+TOKENS[i]+'</div>'+
+      '<input type="text" id="pname-'+i+'" maxlength="16" value="'+esc(d.name)+'" placeholder="Pangalan…">'+
+      '<div class="seg"><button type="button" data-h="1" class="'+(d.human?'on':'')+'">👤 HUMAN</button><button type="button" data-h="0" class="'+(!d.human?'on':'')+'">🤖 BOT</button></div>';
+    box.appendChild(row);
+  }
+  box.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{
+    const i=+b.closest('.setup-p').querySelector('input').id.split('-')[1];
+    SETUP_DEFS[i].human=b.dataset.h==='1';
+    [...b.parentElement.children].forEach(x=>x.classList.remove('on')); b.classList.add('on');
+    SFX.click();
+  });
+}
+document.querySelectorAll('#countPick button').forEach(b=>b.onclick=()=>{
+  setupN=+b.dataset.n;
+  document.querySelectorAll('#countPick button').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on'); SFX.click(); renderSetupRows();
+});
+$('btnSetupCancel').addEventListener('click',()=>{ SFX.click(); $('setupOvl').classList.remove('show'); });
+$('btnSetupStart').addEventListener('click',()=>{
+  const players=[];
+  for(let i=0;i<setupN;i++){
+    const nm=($('pname-'+i).value||'').trim()||SETUP_DEFS[i].name;
+    players.push({name:nm,human:SETUP_DEFS[i].human,tok:TOKENS[i],cash:START_CASH,pos:0,jail:false,jailT:0,jailFree:false,bankrupt:false});
+  }
+  startGame(players);
+});
+function startGame(players){
+  G={started:true,phase:'idle',cur:0,turnNo:1,doubles:0,pot:0,
+     players, owned:new Array(56).fill(-1), bld:new Array(56).fill(0),
+     deckC:[],deckH:[],log:[]};
+  shuffle(G.deckC=CHANCE.map((_,i)=>i)); shuffle(G.deckH=CHEST.map((_,i)=>i));
+  $('setupOvl').classList.remove('show');
+  $('logBox').innerHTML='';
+  addLog('🌻','SIMULA NG LARO! '+players.length+' players, ₱15,000 bawat isa. Good luck, Torrista!');
+  addLog('🎲','Unang turn: '+players[0].tok+' <b>'+esc(players[0].name)+'</b>');
+  renderTokens(); renderPlayers(); updateBoard(); positionTokens(true);
+  updateTurnUI('Pindutin ang 🎲 Roll Dice para sa unang turn!');
+  speak('Simula na ang Torres Farm Monopoly! Turn ni '+players[0].name+'. Good luck!');
+  $('saveBanner').classList.remove('show');
+  saveGame();
+  toast('🎲 Game start! Naka-save na agad sa localStorage 💾');
+}
+
+/* ---------- CONTROLS ---------- */
+$('btnRoll').addEventListener('click',()=>{ if(G&&G.started&&curP().jail){ humanStartTurn(); } else doRoll(); });
+$('btnBuild').addEventListener('click',()=>{ SFX.click(); openManage(); });
+$('btnNewGame').addEventListener('click',async()=>{
+  SFX.click();
+  if(G&&G.started){
+    const c=await showAction('🔄 Bagong Laro?','<p style="text-align:center;font-weight:600">Mabubura ang kasalukuyang laro (kasama ang auto-save). Sure ka?</p>',
+      [{id:'yes',label:'OO, Bagong Laro!',cls:'sun'},{id:'no',label:'Hindi nga 😅',cls:'ghostd'}]);
+    if(c!=='yes') return;
+    wipeSave(); G=null;
+    $('tokensLayer').innerHTML=''; renderPlayers(); updateBoard();
+    $('logBox').innerHTML='<div><span class="t">--:--</span>Bagong simula! 🌻</div>';
+  }
+  openSetup();
+});
+$('btnWipe').addEventListener('click',async()=>{
+  SFX.click();
+  const c=await showAction('🗑️ Burahin ang Save?',
+    '<p style="text-align:center;font-weight:600">Tuluyang buburahin sa <b>localStorage</b> ang naka-save na laro at mahihinto ang kasalukuyang laro.<br><b>Hindi na ito maibabalik!</b> Sure ka?</p>',
+    [{id:'yes',label:'🗑️ OO, BURAHIN',cls:'sun'},{id:'no',label:'Iwanan na lang 💾',cls:'ghostd'}]);
+  if(c==='yes'){
+    wipeSave();
+    G=null; $('tokensLayer').innerHTML='';
+    renderPlayers(); updateBoard();
+    $('logBox').innerHTML='<div><span class="t">--:--</span>🗑️ Nabura ang save. Bagong simula! 🌻</div>';
+    $('btnRoll').disabled=true; $('btnBuild').disabled=true;
+    $('turnTag').innerHTML='🌻 Welcome sa Torres Farm!';
+    $('prompt').textContent='Pindutin ang “Bagong Laro” para magsimula 🎮';
+    $('saveBanner').classList.remove('show');
+    toast('🗑️ Burado na ang save! Walang naiwang laro.');
+  }
+});
+$('saveStamp').addEventListener('click',()=>toast('💾 Ang laro ay auto-save sa localStorage ng browser mo pagkatapos ng bawat galaw!'));
+
+/* ---------- SAVE BANNER / RESTORE ---------- */
+$('btnContinue').addEventListener('click',()=>{
+  SFX.click(); const s=loadSaved(); if(!s){ toast('Wala nang save — bagong laro na!'); $('saveBanner').classList.remove('show'); return; }
+  G=s;
+  renderTokens(); renderPlayers(); updateBoard(); positionTokens(true); renderSavedLog();
+  $('saveBanner').classList.remove('show');
+  if(s.phase==='ended'){
+    /* the saved game was already finished — show final standings instead of resuming */
+    const ranks=G.players.map((p,i)=>({p,i,net:netWorth(i)})).sort((a,b)=>b.net-a.net);
+    updateTurnUI('🏁 Tapos na ang na-save na laro!');
+    showWin(ranks[0].i,'🏁 Ito ang final standings ng na-save na laro!');
+    return;
+  }
+  G.phase='idle';
+  updateTurnUI('▶ Ipinagpatuloy ang na-save na laro! Roll na, '+esc(curP().name)+'!');
+  speak('Ipinagpatuloy ang laro! Turn ni '+curP().name+'.');
+  saveGame();
+  if(!curP().human){ setTimeout(()=>{ if(G&&G.phase==='idle'&&!curP().human) botTurn(); },1500); }
+});
+$('btnDiscard').addEventListener('click',async()=>{
+  const c=await showAction('🗑️ Burahin & Bagong Laro?','<p style="text-align:center;font-weight:600">Buburahin ang na-save na laro at mag-uumpisa ng bago. Sure ka?</p>',
+    [{id:'yes',label:'OO 🗑️',cls:'sun'},{id:'no',label:'Hindi 💾',cls:'ghostd'}]);
+  if(c==='yes'){ wipeSave(); $('saveBanner').classList.remove('show'); openSetup(); }
+});
+
+/* ---------- INIT ---------- */
+$('board').appendChild($('tokensLayer')); /* tokens layer must overlay the board exactly */
+$('btnRoll').disabled=true; $('btnBuild').disabled=true; /* enabled once a game starts */
+renderBoardStatic();
+refreshToggleUI();
+loadSettings(); refreshToggleUI();
+(function restoreCheck(){
+  const s=loadSaved();
+  if(s&&s.started&&s.players&&s.players.length){
+    $('saveBanner').classList.add('show');
+    const cur=s.players[s.cur]||s.players[0];
+    $('saveBannerInfo').innerHTML='Turn ni <b>'+esc(cur.name)+'</b> • Turn #'+(s.turnNo||1)+' • naka-save: '+(s.savedAt?new Date(s.savedAt).toLocaleString('en-PH'):'—');
+  }
+})();
+updateBoard();
+</script>
+</body>
+</html>
